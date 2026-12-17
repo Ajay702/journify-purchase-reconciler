@@ -1,0 +1,2527 @@
+[
+ {
+  "kind": "hero",
+  "title": "One order, five events",
+  "note": "A browser pixel without event_id, its reload, the store webhook, a BNPL callback for the first instalment and a CRM row 2 days later.",
+  "events": [
+   {
+    "uid": "e017106",
+    "source": "pixel",
+    "event_name": "Purchase",
+    "event_id": null,
+    "order_id": "551819",
+    "value": 364.18,
+    "currency": "GBP",
+    "time": "2011-05-04 11:58:01",
+    "ts": 1304510281,
+    "email": true,
+    "phone": true,
+    "fbp": true,
+    "truth": "551819",
+    "faults": [
+     "no_event_id"
+    ]
+   },
+   {
+    "uid": "e017107",
+    "source": "server",
+    "event_name": "Purchase",
+    "event_id": "sh_6b0e8186f918",
+    "order_id": "551819",
+    "value": 364.18,
+    "currency": "GBP",
+    "time": "2011-05-04 11:58:10",
+    "ts": 1304510290,
+    "email": true,
+    "phone": false,
+    "fbp": true,
+    "truth": "551819",
+    "faults": []
+   },
+   {
+    "uid": "e017108",
+    "source": "pixel",
+    "event_name": "Purchase",
+    "event_id": null,
+    "order_id": "551819",
+    "value": 364.18,
+    "currency": "GBP",
+    "time": "2011-05-04 12:01:09",
+    "ts": 1304510469,
+    "email": true,
+    "phone": true,
+    "fbp": true,
+    "truth": "551819",
+    "faults": [
+     "no_event_id",
+     "reload"
+    ]
+   },
+   {
+    "uid": "e017113",
+    "source": "bnpl",
+    "event_name": "Purchase",
+    "event_id": "pay_11d978c6fb5ad2c5",
+    "order_id": "INV551819",
+    "value": 91.05,
+    "currency": "GBP",
+    "time": "2011-05-04 12:22:06",
+    "ts": 1304511726,
+    "email": false,
+    "phone": true,
+    "fbp": false,
+    "truth": "551819",
+    "faults": [
+     "instalment_1_of_4"
+    ]
+   },
+   {
+    "uid": "e017615",
+    "source": "crm",
+    "event_name": "Purchase",
+    "event_id": "crm-103573",
+    "order_id": "551819.0",
+    "value": 364.18,
+    "currency": "GBP",
+    "time": "2011-05-06 21:08:42",
+    "ts": 1304716122,
+    "email": true,
+    "phone": false,
+    "fbp": false,
+    "truth": "551819",
+    "faults": [
+     "reformatted_id",
+     "upload_time"
+    ]
+   }
+  ],
+  "pairs": [
+   {
+    "a": "e017106",
+    "b": "e017107",
+    "sources": [
+     "pixel",
+     "server"
+    ],
+    "explain": [
+     {
+      "field": "event_id",
+      "level": "missing",
+      "weight": 0.0
+     },
+     {
+      "field": "order_id",
+      "level": "equal",
+      "weight": 14.45
+     },
+     {
+      "field": "amount",
+      "level": "exact",
+      "weight": 5.61
+     },
+     {
+      "field": "time",
+      "level": "web:<=2m",
+      "weight": 3.36
+     },
+     {
+      "field": "email",
+      "level": "agree",
+      "weight": 0.29
+     },
+     {
+      "field": "phone",
+      "level": "missing",
+      "weight": 0.0
+     },
+     {
+      "field": "fbp",
+      "level": "agree",
+      "weight": 1.52
+     },
+     {
+      "field": "event_name",
+      "level": "same",
+      "weight": 0.23
+     }
+    ],
+    "weight": 25.46,
+    "posterior": 1.0,
+    "decision": "merged"
+   },
+   {
+    "a": "e017106",
+    "b": "e017615",
+    "sources": [
+     "pixel",
+     "crm"
+    ],
+    "explain": [
+     {
+      "field": "event_id",
+      "level": "missing",
+      "weight": 0.0
+     },
+     {
+      "field": "order_id",
+      "level": "equal",
+      "weight": 14.45
+     },
+     {
+      "field": "amount",
+      "level": "exact",
+      "weight": 5.61
+     },
+     {
+      "field": "time",
+      "level": "offline:2-8d",
+      "weight": 0.61
+     },
+     {
+      "field": "email",
+      "level": "agree",
+      "weight": 0.29
+     },
+     {
+      "field": "phone",
+      "level": "missing",
+      "weight": 0.0
+     },
+     {
+      "field": "fbp",
+      "level": "missing",
+      "weight": 0.0
+     },
+     {
+      "field": "event_name",
+      "level": "same",
+      "weight": 0.23
+     }
+    ],
+    "weight": 21.19,
+    "posterior": 1.0,
+    "decision": "merged"
+   },
+   {
+    "a": "e017113",
+    "b": "e017615",
+    "sources": [
+     "bnpl",
+     "crm"
+    ],
+    "explain": [
+     {
+      "field": "event_id",
+      "level": "missing",
+      "weight": 0.0
+     },
+     {
+      "field": "order_id",
+      "level": "equal",
+      "weight": 14.45
+     },
+     {
+      "field": "amount",
+      "level": "instalment",
+      "weight": 4.61
+     },
+     {
+      "field": "time",
+      "level": "offline:2-8d",
+      "weight": 0.61
+     },
+     {
+      "field": "email",
+      "level": "missing",
+      "weight": 0.0
+     },
+     {
+      "field": "phone",
+      "level": "missing",
+      "weight": 0.0
+     },
+     {
+      "field": "fbp",
+      "level": "missing",
+      "weight": 0.0
+     },
+     {
+      "field": "event_name",
+      "level": "same",
+      "weight": 0.23
+     }
+    ],
+    "weight": 19.9,
+    "posterior": 1.0,
+    "decision": "merged"
+   },
+   {
+    "a": "e017107",
+    "b": "e017615",
+    "sources": [
+     "server",
+     "crm"
+    ],
+    "explain": [
+     {
+      "field": "event_id",
+      "level": "missing",
+      "weight": 0.0
+     },
+     {
+      "field": "order_id",
+      "level": "equal",
+      "weight": 14.45
+     },
+     {
+      "field": "amount",
+      "level": "exact",
+      "weight": 5.61
+     },
+     {
+      "field": "time",
+      "level": "offline:2-8d",
+      "weight": 0.61
+     },
+     {
+      "field": "email",
+      "level": "agree",
+      "weight": 0.29
+     },
+     {
+      "field": "phone",
+      "level": "missing",
+      "weight": 0.0
+     },
+     {
+      "field": "fbp",
+      "level": "missing",
+      "weight": 0.0
+     },
+     {
+      "field": "event_name",
+      "level": "same",
+      "weight": 0.23
+     }
+    ],
+    "weight": 21.19,
+    "posterior": 1.0,
+    "decision": "same cluster via another pair"
+   },
+   {
+    "a": "e017108",
+    "b": "e017615",
+    "sources": [
+     "pixel",
+     "crm"
+    ],
+    "explain": [
+     {
+      "field": "event_id",
+      "level": "missing",
+      "weight": 0.0
+     },
+     {
+      "field": "order_id",
+      "level": "equal",
+      "weight": 14.45
+     },
+     {
+      "field": "amount",
+      "level": "exact",
+      "weight": 5.61
+     },
+     {
+      "field": "time",
+      "level": "offline:2-8d",
+      "weight": 0.61
+     },
+     {
+      "field": "email",
+      "level": "agree",
+      "weight": 0.29
+     },
+     {
+      "field": "phone",
+      "level": "missing",
+      "weight": 0.0
+     },
+     {
+      "field": "fbp",
+      "level": "missing",
+      "weight": 0.0
+     },
+     {
+      "field": "event_name",
+      "level": "same",
+      "weight": 0.23
+     }
+    ],
+    "weight": 21.19,
+    "posterior": 1.0,
+    "decision": "same cluster via another pair"
+   },
+   {
+    "a": "e017107",
+    "b": "e017108",
+    "sources": [
+     "server",
+     "pixel"
+    ],
+    "explain": [
+     {
+      "field": "event_id",
+      "level": "missing",
+      "weight": 0.0
+     },
+     {
+      "field": "order_id",
+      "level": "equal",
+      "weight": 14.45
+     },
+     {
+      "field": "amount",
+      "level": "exact",
+      "weight": 5.61
+     },
+     {
+      "field": "time",
+      "level": "web:<=30m",
+      "weight": -1.26
+     },
+     {
+      "field": "email",
+      "level": "agree",
+      "weight": 0.29
+     },
+     {
+      "field": "phone",
+      "level": "missing",
+      "weight": 0.0
+     },
+     {
+      "field": "fbp",
+      "level": "agree",
+      "weight": 1.52
+     },
+     {
+      "field": "event_name",
+      "level": "same",
+      "weight": 0.23
+     }
+    ],
+    "weight": 20.84,
+    "posterior": 1.0,
+    "decision": "same cluster via another pair"
+   }
+  ],
+  "clusters": [
+   {
+    "id": 7285,
+    "members": [
+     "e017106",
+     "e017107",
+     "e017108",
+     "e017113",
+     "e017615"
+    ],
+    "confidence": 1.0,
+    "canonical": {
+     "event_name": "Purchase",
+     "order_key": "551819",
+     "value_gbp": 364.18,
+     "value_from": "server",
+     "event_id": "jr_7b5599aa5bc79f47",
+     "sources": [
+      "server",
+      "pixel",
+      "bnpl",
+      "crm"
+     ],
+     "time": "2011-05-04 11:58:01"
+    },
+    "plan": {
+     "meta": [
+      {
+       "uid": "e017107",
+       "action": "send",
+       "reason": "one web event, event_id jr_7b5599aa5bc79f47"
+      },
+      {
+       "uid": "e017106",
+       "action": "suppress",
+       "reason": "copy of e017107"
+      },
+      {
+       "uid": "e017108",
+       "action": "suppress",
+       "reason": "copy of e017107"
+      },
+      {
+       "uid": "e017113",
+       "action": "suppress",
+       "reason": "copy of e017107"
+      },
+      {
+       "uid": "e017615",
+       "action": "suppress",
+       "reason": "Meta never merges offline with web events"
+      }
+     ],
+     "tiktok": [
+      {
+       "uid": "e017107",
+       "action": "send",
+       "reason": "one web event, event_id jr_7b5599aa5bc79f47"
+      },
+      {
+       "uid": "e017106",
+       "action": "suppress",
+       "reason": "copy of e017107"
+      },
+      {
+       "uid": "e017108",
+       "action": "suppress",
+       "reason": "copy of e017107"
+      }
+     ],
+     "google": [
+      {
+       "uid": "e017107",
+       "action": "send",
+       "reason": "one web event, event_id jr_7b5599aa5bc79f47"
+      },
+      {
+       "uid": "e017106",
+       "action": "suppress",
+       "reason": "copy of e017107"
+      },
+      {
+       "uid": "e017108",
+       "action": "suppress",
+       "reason": "copy of e017107"
+      },
+      {
+       "uid": "e017615",
+       "action": "suppress",
+       "reason": "already counted from the web copy"
+      }
+     ]
+    }
+   }
+  ],
+  "threshold": 0.8829,
+  "true_orders": 1,
+  "native": {
+   "meta": 5,
+   "tiktok": 3,
+   "google": 2
+  },
+  "engine": {
+   "meta": 1,
+   "tiktok": 1,
+   "google": 1
+  }
+ },
+ {
+  "kind": "pixel",
+  "title": "Pixel fired without an event_id",
+  "note": "No event_id, no order id and no email on the browser event. The exact amount and a gap of seconds are enough evidence, so the two are one purchase.",
+  "events": [
+   {
+    "uid": "e000089",
+    "source": "pixel",
+    "event_name": "Purchase",
+    "event_id": null,
+    "order_id": null,
+    "value": 1024.68,
+    "currency": "GBP",
+    "time": "2010-12-01 10:39:02",
+    "ts": 1291199942,
+    "email": false,
+    "phone": false,
+    "fbp": true,
+    "truth": "536394",
+    "faults": [
+     "no_event_id",
+     "no_order_id"
+    ]
+   },
+   {
+    "uid": "e000090",
+    "source": "server",
+    "event_name": "Purchase",
+    "event_id": "sh_a4eacc60f310",
+    "order_id": "536394",
+    "value": 1024.68,
+    "currency": "GBP",
+    "time": "2010-12-01 10:39:33",
+    "ts": 1291199973,
+    "email": true,
+    "phone": false,
+    "fbp": false,
+    "truth": "536394",
+    "faults": []
+   }
+  ],
+  "pairs": [
+   {
+    "a": "e000089",
+    "b": "e000090",
+    "sources": [
+     "pixel",
+     "server"
+    ],
+    "explain": [
+     {
+      "field": "event_id",
+      "level": "missing",
+      "weight": 0.0
+     },
+     {
+      "field": "order_id",
+      "level": "missing",
+      "weight": 0.0
+     },
+     {
+      "field": "amount",
+      "level": "exact",
+      "weight": 5.61
+     },
+     {
+      "field": "time",
+      "level": "web:<=2m",
+      "weight": 3.36
+     },
+     {
+      "field": "email",
+      "level": "missing",
+      "weight": 0.0
+     },
+     {
+      "field": "phone",
+      "level": "missing",
+      "weight": 0.0
+     },
+     {
+      "field": "fbp",
+      "level": "missing",
+      "weight": 0.0
+     },
+     {
+      "field": "event_name",
+      "level": "same",
+      "weight": 0.23
+     }
+    ],
+    "weight": 9.19,
+    "posterior": 0.9978,
+    "decision": "merged"
+   }
+  ],
+  "clusters": [
+   {
+    "id": 57,
+    "members": [
+     "e000089",
+     "e000090"
+    ],
+    "confidence": 0.9978,
+    "canonical": {
+     "event_name": "Purchase",
+     "order_key": "536394",
+     "value_gbp": 1024.68,
+     "value_from": "server",
+     "event_id": "jr_7c4964a1f16d9836",
+     "sources": [
+      "server",
+      "pixel"
+     ],
+     "time": "2010-12-01 10:39:02"
+    },
+    "plan": {
+     "meta": [
+      {
+       "uid": "e000090",
+       "action": "send",
+       "reason": "one web event, event_id jr_7c4964a1f16d9836"
+      },
+      {
+       "uid": "e000089",
+       "action": "suppress",
+       "reason": "copy of e000090"
+      }
+     ],
+     "tiktok": [
+      {
+       "uid": "e000090",
+       "action": "send",
+       "reason": "one web event, event_id jr_7c4964a1f16d9836"
+      },
+      {
+       "uid": "e000089",
+       "action": "suppress",
+       "reason": "copy of e000090"
+      }
+     ],
+     "google": [
+      {
+       "uid": "e000090",
+       "action": "send",
+       "reason": "one web event, event_id jr_7c4964a1f16d9836"
+      },
+      {
+       "uid": "e000089",
+       "action": "suppress",
+       "reason": "copy of e000090"
+      }
+     ]
+    }
+   }
+  ],
+  "threshold": 0.8829,
+  "true_orders": 1,
+  "native": {
+   "meta": 2,
+   "tiktok": 2,
+   "google": 2
+  },
+  "engine": {
+   "meta": 1,
+   "tiktok": 1,
+   "google": 1
+  }
+ },
+ {
+  "kind": "bnpl",
+  "title": "BNPL callback reports a quarter of the order",
+  "note": "The payment provider sends the first of four instalments with its own payment id and no order reference. Exact-amount rules can never match it.",
+  "events": [
+   {
+    "uid": "e000196",
+    "source": "pixel",
+    "event_name": "Purchase",
+    "event_id": null,
+    "order_id": null,
+    "value": 165.05,
+    "currency": "GBP",
+    "time": "2010-12-01 13:45:12",
+    "ts": 1291211112,
+    "email": false,
+    "phone": false,
+    "fbp": true,
+    "truth": "536536",
+    "faults": [
+     "no_event_id",
+     "no_order_id"
+    ]
+   },
+   {
+    "uid": "e000197",
+    "source": "server",
+    "event_name": "Purchase",
+    "event_id": "sh_8adb6934fa27",
+    "order_id": "536536",
+    "value": 165.05,
+    "currency": "GBP",
+    "time": "2010-12-01 13:45:59",
+    "ts": 1291211159,
+    "email": true,
+    "phone": true,
+    "fbp": false,
+    "truth": "536536",
+    "faults": []
+   },
+   {
+    "uid": "e000202",
+    "source": "bnpl",
+    "event_name": "Purchase",
+    "event_id": "pay_de8f4b1e409d41ea",
+    "order_id": "INV536536",
+    "value": 41.26,
+    "currency": "GBP",
+    "time": "2010-12-01 13:54:52",
+    "ts": 1291211692,
+    "email": true,
+    "phone": true,
+    "fbp": false,
+    "truth": "536536",
+    "faults": [
+     "instalment_1_of_4"
+    ]
+   }
+  ],
+  "pairs": [
+   {
+    "a": "e000197",
+    "b": "e000202",
+    "sources": [
+     "server",
+     "bnpl"
+    ],
+    "explain": [
+     {
+      "field": "event_id",
+      "level": "missing",
+      "weight": 0.0
+     },
+     {
+      "field": "order_id",
+      "level": "equal",
+      "weight": 14.45
+     },
+     {
+      "field": "amount",
+      "level": "instalment",
+      "weight": 4.61
+     },
+     {
+      "field": "time",
+      "level": "web:<=30m",
+      "weight": -1.26
+     },
+     {
+      "field": "email",
+      "level": "agree",
+      "weight": 0.29
+     },
+     {
+      "field": "phone",
+      "level": "agree",
+      "weight": 0.26
+     },
+     {
+      "field": "fbp",
+      "level": "missing",
+      "weight": 0.0
+     },
+     {
+      "field": "event_name",
+      "level": "same",
+      "weight": 0.23
+     }
+    ],
+    "weight": 18.59,
+    "posterior": 1.0,
+    "decision": "merged"
+   },
+   {
+    "a": "e000196",
+    "b": "e000197",
+    "sources": [
+     "pixel",
+     "server"
+    ],
+    "explain": [
+     {
+      "field": "event_id",
+      "level": "missing",
+      "weight": 0.0
+     },
+     {
+      "field": "order_id",
+      "level": "missing",
+      "weight": 0.0
+     },
+     {
+      "field": "amount",
+      "level": "exact",
+      "weight": 5.61
+     },
+     {
+      "field": "time",
+      "level": "web:<=2m",
+      "weight": 3.36
+     },
+     {
+      "field": "email",
+      "level": "missing",
+      "weight": 0.0
+     },
+     {
+      "field": "phone",
+      "level": "missing",
+      "weight": 0.0
+     },
+     {
+      "field": "fbp",
+      "level": "missing",
+      "weight": 0.0
+     },
+     {
+      "field": "event_name",
+      "level": "same",
+      "weight": 0.23
+     }
+    ],
+    "weight": 9.19,
+    "posterior": 0.9978,
+    "decision": "merged"
+   },
+   {
+    "a": "e000196",
+    "b": "e000202",
+    "sources": [
+     "pixel",
+     "bnpl"
+    ],
+    "explain": [
+     {
+      "field": "event_id",
+      "level": "missing",
+      "weight": 0.0
+     },
+     {
+      "field": "order_id",
+      "level": "missing",
+      "weight": 0.0
+     },
+     {
+      "field": "amount",
+      "level": "instalment",
+      "weight": 4.61
+     },
+     {
+      "field": "time",
+      "level": "web:<=30m",
+      "weight": -1.26
+     },
+     {
+      "field": "email",
+      "level": "missing",
+      "weight": 0.0
+     },
+     {
+      "field": "phone",
+      "level": "missing",
+      "weight": 0.0
+     },
+     {
+      "field": "fbp",
+      "level": "missing",
+      "weight": 0.0
+     },
+     {
+      "field": "event_name",
+      "level": "same",
+      "weight": 0.23
+     }
+    ],
+    "weight": 3.59,
+    "posterior": 0.9035,
+    "decision": "same cluster via another pair"
+   }
+  ],
+  "clusters": [
+   {
+    "id": 96,
+    "members": [
+     "e000196",
+     "e000197",
+     "e000202"
+    ],
+    "confidence": 0.9978,
+    "canonical": {
+     "event_name": "Purchase",
+     "order_key": "536536",
+     "value_gbp": 165.05,
+     "value_from": "server",
+     "event_id": "jr_8d7a44a5b7683eab",
+     "sources": [
+      "server",
+      "pixel",
+      "bnpl"
+     ],
+     "time": "2010-12-01 13:45:12"
+    },
+    "plan": {
+     "meta": [
+      {
+       "uid": "e000197",
+       "action": "send",
+       "reason": "one web event, event_id jr_8d7a44a5b7683eab"
+      },
+      {
+       "uid": "e000196",
+       "action": "suppress",
+       "reason": "copy of e000197"
+      },
+      {
+       "uid": "e000202",
+       "action": "suppress",
+       "reason": "copy of e000197"
+      }
+     ],
+     "tiktok": [
+      {
+       "uid": "e000197",
+       "action": "send",
+       "reason": "one web event, event_id jr_8d7a44a5b7683eab"
+      },
+      {
+       "uid": "e000196",
+       "action": "suppress",
+       "reason": "copy of e000197"
+      }
+     ],
+     "google": [
+      {
+       "uid": "e000197",
+       "action": "send",
+       "reason": "one web event, event_id jr_8d7a44a5b7683eab"
+      },
+      {
+       "uid": "e000196",
+       "action": "suppress",
+       "reason": "copy of e000197"
+      }
+     ]
+    }
+   }
+  ],
+  "threshold": 0.8829,
+  "true_orders": 1,
+  "native": {
+   "meta": 3,
+   "tiktok": 2,
+   "google": 2
+  },
+  "engine": {
+   "meta": 1,
+   "tiktok": 1,
+   "google": 1
+  }
+ },
+ {
+  "kind": "crm",
+  "title": "CRM upload days later, id reformatted",
+  "note": "'#INV-\u2026' is the same order after canonicalisation. Meta never merges an offline event with a web one, so the engine suppresses the offline copy for Meta.",
+  "events": [
+   {
+    "uid": "e000058",
+    "source": "pixel",
+    "event_name": "Purchase",
+    "event_id": "sh_75c4b3c7cc30",
+    "order_id": "536376",
+    "value": 328.8,
+    "currency": "GBP",
+    "time": "2010-12-01 09:32:06",
+    "ts": 1291195926,
+    "email": true,
+    "phone": false,
+    "fbp": true,
+    "truth": "536376",
+    "faults": []
+   },
+   {
+    "uid": "e000059",
+    "source": "server",
+    "event_name": "Purchase",
+    "event_id": "sh_75c4b3c7cc30",
+    "order_id": "536376",
+    "value": 328.8,
+    "currency": "GBP",
+    "time": "2010-12-01 09:32:43",
+    "ts": 1291195963,
+    "email": true,
+    "phone": true,
+    "fbp": true,
+    "truth": "536376",
+    "faults": []
+   },
+   {
+    "uid": "e001295",
+    "source": "crm",
+    "event_name": "Purchase",
+    "event_id": "crm-100008",
+    "order_id": "#INV-536376",
+    "value": 328.8,
+    "currency": "GBP",
+    "time": "2010-12-07 00:36:20",
+    "ts": 1291682180,
+    "email": true,
+    "phone": true,
+    "fbp": false,
+    "truth": "536376",
+    "faults": [
+     "reformatted_id",
+     "upload_time"
+    ]
+   }
+  ],
+  "pairs": [
+   {
+    "a": "e000058",
+    "b": "e000059",
+    "sources": [
+     "pixel",
+     "server"
+    ],
+    "explain": [
+     {
+      "field": "event_id",
+      "level": "agree",
+      "weight": 15.06
+     },
+     {
+      "field": "order_id",
+      "level": "equal",
+      "weight": 14.45
+     },
+     {
+      "field": "amount",
+      "level": "exact",
+      "weight": 5.61
+     },
+     {
+      "field": "time",
+      "level": "web:<=2m",
+      "weight": 3.36
+     },
+     {
+      "field": "email",
+      "level": "agree",
+      "weight": 0.29
+     },
+     {
+      "field": "phone",
+      "level": "missing",
+      "weight": 0.0
+     },
+     {
+      "field": "fbp",
+      "level": "agree",
+      "weight": 1.52
+     },
+     {
+      "field": "event_name",
+      "level": "same",
+      "weight": 0.23
+     }
+    ],
+    "weight": 40.51,
+    "posterior": 1.0,
+    "decision": "merged"
+   },
+   {
+    "a": "e000059",
+    "b": "e001295",
+    "sources": [
+     "server",
+     "crm"
+    ],
+    "explain": [
+     {
+      "field": "event_id",
+      "level": "missing",
+      "weight": 0.0
+     },
+     {
+      "field": "order_id",
+      "level": "equal",
+      "weight": 14.45
+     },
+     {
+      "field": "amount",
+      "level": "exact",
+      "weight": 5.61
+     },
+     {
+      "field": "time",
+      "level": "offline:2-8d",
+      "weight": 0.61
+     },
+     {
+      "field": "email",
+      "level": "agree",
+      "weight": 0.29
+     },
+     {
+      "field": "phone",
+      "level": "agree",
+      "weight": 0.26
+     },
+     {
+      "field": "fbp",
+      "level": "missing",
+      "weight": 0.0
+     },
+     {
+      "field": "event_name",
+      "level": "same",
+      "weight": 0.23
+     }
+    ],
+    "weight": 21.45,
+    "posterior": 1.0,
+    "decision": "merged"
+   },
+   {
+    "a": "e000058",
+    "b": "e001295",
+    "sources": [
+     "pixel",
+     "crm"
+    ],
+    "explain": [
+     {
+      "field": "event_id",
+      "level": "missing",
+      "weight": 0.0
+     },
+     {
+      "field": "order_id",
+      "level": "equal",
+      "weight": 14.45
+     },
+     {
+      "field": "amount",
+      "level": "exact",
+      "weight": 5.61
+     },
+     {
+      "field": "time",
+      "level": "offline:2-8d",
+      "weight": 0.61
+     },
+     {
+      "field": "email",
+      "level": "agree",
+      "weight": 0.29
+     },
+     {
+      "field": "phone",
+      "level": "missing",
+      "weight": 0.0
+     },
+     {
+      "field": "fbp",
+      "level": "missing",
+      "weight": 0.0
+     },
+     {
+      "field": "event_name",
+      "level": "same",
+      "weight": 0.23
+     }
+    ],
+    "weight": 21.19,
+    "posterior": 1.0,
+    "decision": "same cluster via another pair"
+   }
+  ],
+  "clusters": [
+   {
+    "id": 44,
+    "members": [
+     "e000058",
+     "e000059",
+     "e001295"
+    ],
+    "confidence": 1.0,
+    "canonical": {
+     "event_name": "Purchase",
+     "order_key": "536376",
+     "value_gbp": 328.8,
+     "value_from": "server",
+     "event_id": "jr_0cc40041dd475c4a",
+     "sources": [
+      "server",
+      "pixel",
+      "crm"
+     ],
+     "time": "2010-12-01 09:32:06"
+    },
+    "plan": {
+     "meta": [
+      {
+       "uid": "e000059",
+       "action": "send",
+       "reason": "one web event, event_id jr_0cc40041dd475c4a"
+      },
+      {
+       "uid": "e000058",
+       "action": "suppress",
+       "reason": "copy of e000059"
+      },
+      {
+       "uid": "e001295",
+       "action": "suppress",
+       "reason": "Meta never merges offline with web events"
+      }
+     ],
+     "tiktok": [
+      {
+       "uid": "e000059",
+       "action": "send",
+       "reason": "one web event, event_id jr_0cc40041dd475c4a"
+      },
+      {
+       "uid": "e000058",
+       "action": "suppress",
+       "reason": "copy of e000059"
+      }
+     ],
+     "google": [
+      {
+       "uid": "e000059",
+       "action": "send",
+       "reason": "one web event, event_id jr_0cc40041dd475c4a"
+      },
+      {
+       "uid": "e000058",
+       "action": "suppress",
+       "reason": "copy of e000059"
+      },
+      {
+       "uid": "e001295",
+       "action": "suppress",
+       "reason": "already counted from the web copy"
+      }
+     ]
+    }
+   }
+  ],
+  "threshold": 0.8829,
+  "true_orders": 1,
+  "native": {
+   "meta": 2,
+   "tiktok": 1,
+   "google": 2
+  },
+  "engine": {
+   "meta": 1,
+   "tiktok": 1,
+   "google": 1
+  }
+ },
+ {
+  "kind": "repeat",
+  "title": "Same customer, two real orders",
+  "note": "Same email, same browser, minutes apart. These are two purchases. Merging them would delete a real conversion, so the engine keeps them apart.",
+  "events": [
+   {
+    "uid": "e000000",
+    "source": "crm",
+    "event_name": "Purchase",
+    "event_id": "crm-100003",
+    "order_id": "#INV-536368",
+    "value": 70.05,
+    "currency": "GBP",
+    "time": "2010-12-01 00:00:00",
+    "ts": 1291161600,
+    "email": true,
+    "phone": true,
+    "fbp": false,
+    "truth": "536368",
+    "faults": [
+     "reformatted_id",
+     "date_only"
+    ]
+   },
+   {
+    "uid": "e000001",
+    "source": "crm",
+    "event_name": "Purchase",
+    "event_id": "crm-100004",
+    "order_id": "inv-536369",
+    "value": 17.85,
+    "currency": "GBP",
+    "time": "2010-12-01 00:00:00",
+    "ts": 1291161600,
+    "email": true,
+    "phone": true,
+    "fbp": false,
+    "truth": "536369",
+    "faults": [
+     "reformatted_id",
+     "date_only"
+    ]
+   },
+   {
+    "uid": "e000040",
+    "source": "pixel",
+    "event_name": "Purchase",
+    "event_id": null,
+    "order_id": "536368",
+    "value": 70.05,
+    "currency": "GBP",
+    "time": "2010-12-01 08:34:10",
+    "ts": 1291192450,
+    "email": false,
+    "phone": true,
+    "fbp": true,
+    "truth": "536368",
+    "faults": [
+     "no_event_id"
+    ]
+   },
+   {
+    "uid": "e000042",
+    "source": "server",
+    "event_name": "Purchase",
+    "event_id": "sh_c33b5bfd6d8d",
+    "order_id": "536368",
+    "value": 70.05,
+    "currency": "GBP",
+    "time": "2010-12-01 08:34:50",
+    "ts": 1291192490,
+    "email": true,
+    "phone": true,
+    "fbp": false,
+    "truth": "536368",
+    "faults": []
+   },
+   {
+    "uid": "e000043",
+    "source": "pixel",
+    "event_name": "Purchase",
+    "event_id": "sh_5eced0977d6b",
+    "order_id": "536369",
+    "value": 17.85,
+    "currency": "GBP",
+    "time": "2010-12-01 08:35:14",
+    "ts": 1291192514,
+    "email": true,
+    "phone": false,
+    "fbp": true,
+    "truth": "536369",
+    "faults": []
+   },
+   {
+    "uid": "e000044",
+    "source": "server",
+    "event_name": "Purchase",
+    "event_id": "sh_5eced0977d6b",
+    "order_id": "536369",
+    "value": 17.85,
+    "currency": "GBP",
+    "time": "2010-12-01 08:36:16",
+    "ts": 1291192576,
+    "email": true,
+    "phone": true,
+    "fbp": false,
+    "truth": "536369",
+    "faults": []
+   },
+   {
+    "uid": "e000048",
+    "source": "bnpl",
+    "event_name": "Purchase",
+    "event_id": "pay_21167d8fcf23cae8",
+    "order_id": "INV536368",
+    "value": 23.35,
+    "currency": "GBP",
+    "time": "2010-12-01 08:50:02",
+    "ts": 1291193402,
+    "email": true,
+    "phone": true,
+    "fbp": false,
+    "truth": "536368",
+    "faults": [
+     "instalment_1_of_3"
+    ]
+   }
+  ],
+  "pairs": [
+   {
+    "a": "e000043",
+    "b": "e000044",
+    "sources": [
+     "pixel",
+     "server"
+    ],
+    "explain": [
+     {
+      "field": "event_id",
+      "level": "agree",
+      "weight": 15.06
+     },
+     {
+      "field": "order_id",
+      "level": "equal",
+      "weight": 14.45
+     },
+     {
+      "field": "amount",
+      "level": "exact",
+      "weight": 5.61
+     },
+     {
+      "field": "time",
+      "level": "web:<=2m",
+      "weight": 3.36
+     },
+     {
+      "field": "email",
+      "level": "agree",
+      "weight": 0.29
+     },
+     {
+      "field": "phone",
+      "level": "missing",
+      "weight": 0.0
+     },
+     {
+      "field": "fbp",
+      "level": "missing",
+      "weight": 0.0
+     },
+     {
+      "field": "event_name",
+      "level": "same",
+      "weight": 0.23
+     }
+    ],
+    "weight": 38.99,
+    "posterior": 1.0,
+    "decision": "merged"
+   },
+   {
+    "a": "e000040",
+    "b": "e000042",
+    "sources": [
+     "pixel",
+     "server"
+    ],
+    "explain": [
+     {
+      "field": "event_id",
+      "level": "missing",
+      "weight": 0.0
+     },
+     {
+      "field": "order_id",
+      "level": "equal",
+      "weight": 14.45
+     },
+     {
+      "field": "amount",
+      "level": "exact",
+      "weight": 5.61
+     },
+     {
+      "field": "time",
+      "level": "web:<=2m",
+      "weight": 3.36
+     },
+     {
+      "field": "email",
+      "level": "missing",
+      "weight": 0.0
+     },
+     {
+      "field": "phone",
+      "level": "agree",
+      "weight": 0.26
+     },
+     {
+      "field": "fbp",
+      "level": "missing",
+      "weight": 0.0
+     },
+     {
+      "field": "event_name",
+      "level": "same",
+      "weight": 0.23
+     }
+    ],
+    "weight": 23.91,
+    "posterior": 1.0,
+    "decision": "merged"
+   },
+   {
+    "a": "e000000",
+    "b": "e000042",
+    "sources": [
+     "crm",
+     "server"
+    ],
+    "explain": [
+     {
+      "field": "event_id",
+      "level": "missing",
+      "weight": 0.0
+     },
+     {
+      "field": "order_id",
+      "level": "equal",
+      "weight": 14.45
+     },
+     {
+      "field": "amount",
+      "level": "exact",
+      "weight": 5.61
+     },
+     {
+      "field": "time",
+      "level": "offline:same_date",
+      "weight": 2.2
+     },
+     {
+      "field": "email",
+      "level": "agree",
+      "weight": 0.29
+     },
+     {
+      "field": "phone",
+      "level": "agree",
+      "weight": 0.26
+     },
+     {
+      "field": "fbp",
+      "level": "missing",
+      "weight": 0.0
+     },
+     {
+      "field": "event_name",
+      "level": "same",
+      "weight": 0.23
+     }
+    ],
+    "weight": 23.04,
+    "posterior": 1.0,
+    "decision": "merged"
+   },
+   {
+    "a": "e000001",
+    "b": "e000044",
+    "sources": [
+     "crm",
+     "server"
+    ],
+    "explain": [
+     {
+      "field": "event_id",
+      "level": "missing",
+      "weight": 0.0
+     },
+     {
+      "field": "order_id",
+      "level": "equal",
+      "weight": 14.45
+     },
+     {
+      "field": "amount",
+      "level": "exact",
+      "weight": 5.61
+     },
+     {
+      "field": "time",
+      "level": "offline:same_date",
+      "weight": 2.2
+     },
+     {
+      "field": "email",
+      "level": "agree",
+      "weight": 0.29
+     },
+     {
+      "field": "phone",
+      "level": "agree",
+      "weight": 0.26
+     },
+     {
+      "field": "fbp",
+      "level": "missing",
+      "weight": 0.0
+     },
+     {
+      "field": "event_name",
+      "level": "same",
+      "weight": 0.23
+     }
+    ],
+    "weight": 23.04,
+    "posterior": 1.0,
+    "decision": "merged"
+   },
+   {
+    "a": "e000000",
+    "b": "e000048",
+    "sources": [
+     "crm",
+     "bnpl"
+    ],
+    "explain": [
+     {
+      "field": "event_id",
+      "level": "missing",
+      "weight": 0.0
+     },
+     {
+      "field": "order_id",
+      "level": "equal",
+      "weight": 14.45
+     },
+     {
+      "field": "amount",
+      "level": "instalment",
+      "weight": 4.61
+     },
+     {
+      "field": "time",
+      "level": "offline:same_date",
+      "weight": 2.2
+     },
+     {
+      "field": "email",
+      "level": "agree",
+      "weight": 0.29
+     },
+     {
+      "field": "phone",
+      "level": "agree",
+      "weight": 0.26
+     },
+     {
+      "field": "fbp",
+      "level": "missing",
+      "weight": 0.0
+     },
+     {
+      "field": "event_name",
+      "level": "same",
+      "weight": 0.23
+     }
+    ],
+    "weight": 22.05,
+    "posterior": 1.0,
+    "decision": "merged"
+   },
+   {
+    "a": "e000001",
+    "b": "e000043",
+    "sources": [
+     "crm",
+     "pixel"
+    ],
+    "explain": [
+     {
+      "field": "event_id",
+      "level": "missing",
+      "weight": 0.0
+     },
+     {
+      "field": "order_id",
+      "level": "equal",
+      "weight": 14.45
+     },
+     {
+      "field": "amount",
+      "level": "exact",
+      "weight": 5.61
+     },
+     {
+      "field": "time",
+      "level": "offline:same_date",
+      "weight": 2.2
+     },
+     {
+      "field": "email",
+      "level": "agree",
+      "weight": 0.29
+     },
+     {
+      "field": "phone",
+      "level": "missing",
+      "weight": 0.0
+     },
+     {
+      "field": "fbp",
+      "level": "missing",
+      "weight": 0.0
+     },
+     {
+      "field": "event_name",
+      "level": "same",
+      "weight": 0.23
+     }
+    ],
+    "weight": 22.78,
+    "posterior": 1.0,
+    "decision": "same cluster via another pair"
+   }
+  ],
+  "clusters": [
+   {
+    "id": 0,
+    "members": [
+     "e000000",
+     "e000040",
+     "e000042",
+     "e000048"
+    ],
+    "confidence": 1.0,
+    "canonical": {
+     "event_name": "Purchase",
+     "order_key": "536368",
+     "value_gbp": 70.05,
+     "value_from": "server",
+     "event_id": "jr_52259d390f84fe5d",
+     "sources": [
+      "server",
+      "pixel",
+      "bnpl",
+      "crm"
+     ],
+     "time": "2010-12-01 08:34:10"
+    },
+    "plan": {
+     "meta": [
+      {
+       "uid": "e000042",
+       "action": "send",
+       "reason": "one web event, event_id jr_52259d390f84fe5d"
+      },
+      {
+       "uid": "e000040",
+       "action": "suppress",
+       "reason": "copy of e000042"
+      },
+      {
+       "uid": "e000048",
+       "action": "suppress",
+       "reason": "copy of e000042"
+      },
+      {
+       "uid": "e000000",
+       "action": "suppress",
+       "reason": "Meta never merges offline with web events"
+      }
+     ],
+     "tiktok": [
+      {
+       "uid": "e000042",
+       "action": "send",
+       "reason": "one web event, event_id jr_52259d390f84fe5d"
+      },
+      {
+       "uid": "e000040",
+       "action": "suppress",
+       "reason": "copy of e000042"
+      }
+     ],
+     "google": [
+      {
+       "uid": "e000042",
+       "action": "send",
+       "reason": "one web event, event_id jr_52259d390f84fe5d"
+      },
+      {
+       "uid": "e000040",
+       "action": "suppress",
+       "reason": "copy of e000042"
+      },
+      {
+       "uid": "e000000",
+       "action": "suppress",
+       "reason": "already counted from the web copy"
+      }
+     ]
+    }
+   },
+   {
+    "id": 1,
+    "members": [
+     "e000001",
+     "e000043",
+     "e000044"
+    ],
+    "confidence": 1.0,
+    "canonical": {
+     "event_name": "Purchase",
+     "order_key": "536369",
+     "value_gbp": 17.85,
+     "value_from": "server",
+     "event_id": "jr_69d4b7b9010d0759",
+     "sources": [
+      "server",
+      "pixel",
+      "crm"
+     ],
+     "time": "2010-12-01 08:35:14"
+    },
+    "plan": {
+     "meta": [
+      {
+       "uid": "e000044",
+       "action": "send",
+       "reason": "one web event, event_id jr_69d4b7b9010d0759"
+      },
+      {
+       "uid": "e000043",
+       "action": "suppress",
+       "reason": "copy of e000044"
+      },
+      {
+       "uid": "e000001",
+       "action": "suppress",
+       "reason": "Meta never merges offline with web events"
+      }
+     ],
+     "tiktok": [
+      {
+       "uid": "e000044",
+       "action": "send",
+       "reason": "one web event, event_id jr_69d4b7b9010d0759"
+      },
+      {
+       "uid": "e000043",
+       "action": "suppress",
+       "reason": "copy of e000044"
+      }
+     ],
+     "google": [
+      {
+       "uid": "e000044",
+       "action": "send",
+       "reason": "one web event, event_id jr_69d4b7b9010d0759"
+      },
+      {
+       "uid": "e000043",
+       "action": "suppress",
+       "reason": "copy of e000044"
+      },
+      {
+       "uid": "e000001",
+       "action": "suppress",
+       "reason": "already counted from the web copy"
+      }
+     ]
+    }
+   }
+  ],
+  "threshold": 0.8829,
+  "true_orders": 2,
+  "native": {
+   "meta": 6,
+   "tiktok": 3,
+   "google": 4
+  },
+  "engine": {
+   "meta": 2,
+   "tiktok": 2,
+   "google": 2
+  }
+ },
+ {
+  "kind": "review",
+  "title": "Not sure: sent to review",
+  "note": "The evidence is mixed. The engine does not merge it and does not drop it: both stay as purchases and the pair goes to a review queue.",
+  "events": [
+   {
+    "uid": "e051937",
+    "source": "pixel",
+    "event_name": "Purchase",
+    "event_id": "sh_f1c561a9f54a",
+    "order_id": null,
+    "value": 335.2,
+    "currency": "GBP",
+    "time": "2011-12-07 08:41:08",
+    "ts": 1323247268,
+    "email": true,
+    "phone": false,
+    "fbp": true,
+    "truth": "581004",
+    "faults": [
+     "no_order_id"
+    ]
+   },
+   {
+    "uid": "e051938",
+    "source": "server",
+    "event_name": "Purchase",
+    "event_id": "sh_f1c561a9f54a",
+    "order_id": "581004",
+    "value": 335.2,
+    "currency": "GBP",
+    "time": "2011-12-07 08:41:13",
+    "ts": 1323247273,
+    "email": true,
+    "phone": true,
+    "fbp": false,
+    "truth": "581004",
+    "faults": []
+   },
+   {
+    "uid": "e051941",
+    "source": "pixel",
+    "event_name": "Purchase",
+    "event_id": "sh_e2e24d95900e",
+    "order_id": null,
+    "value": 84.0,
+    "currency": "GBP",
+    "time": "2011-12-07 08:45:17",
+    "ts": 1323247517,
+    "email": false,
+    "phone": false,
+    "fbp": true,
+    "truth": "581005",
+    "faults": [
+     "rounded",
+     "no_order_id"
+    ]
+   },
+   {
+    "uid": "e051942",
+    "source": "pixel",
+    "event_name": "Purchase",
+    "event_id": "sh_e2e24d95900e",
+    "order_id": null,
+    "value": 84.0,
+    "currency": "GBP",
+    "time": "2011-12-07 08:45:48",
+    "ts": 1323247548,
+    "email": false,
+    "phone": false,
+    "fbp": true,
+    "truth": "581005",
+    "faults": [
+     "rounded",
+     "no_order_id",
+     "reload"
+    ]
+   },
+   {
+    "uid": "e051943",
+    "source": "server",
+    "event_name": "Purchase",
+    "event_id": "sh_e2e24d95900e",
+    "order_id": "581005",
+    "value": 83.62,
+    "currency": "GBP",
+    "time": "2011-12-07 08:46:09",
+    "ts": 1323247569,
+    "email": true,
+    "phone": true,
+    "fbp": false,
+    "truth": "581005",
+    "faults": []
+   },
+   {
+    "uid": "e051944",
+    "source": "bnpl",
+    "event_name": "Purchase",
+    "event_id": "pay_2db78fdb43c64ee1",
+    "order_id": "INV581004",
+    "value": 83.8,
+    "currency": "GBP",
+    "time": "2011-12-07 08:47:19",
+    "ts": 1323247639,
+    "email": true,
+    "phone": true,
+    "fbp": false,
+    "truth": "581004",
+    "faults": [
+     "instalment_1_of_4"
+    ]
+   },
+   {
+    "uid": "e052656",
+    "source": "crm",
+    "event_name": "Purchase",
+    "event_id": "crm-110858",
+    "order_id": "581004.0",
+    "value": 335.0,
+    "currency": "GBP",
+    "time": "2011-12-11 22:45:12",
+    "ts": 1323643512,
+    "email": true,
+    "phone": false,
+    "fbp": false,
+    "truth": "581004",
+    "faults": [
+     "reformatted_id",
+     "upload_time",
+     "rounded"
+    ]
+   }
+  ],
+  "pairs": [
+   {
+    "a": "e051937",
+    "b": "e051938",
+    "sources": [
+     "pixel",
+     "server"
+    ],
+    "explain": [
+     {
+      "field": "event_id",
+      "level": "agree",
+      "weight": 15.06
+     },
+     {
+      "field": "order_id",
+      "level": "missing",
+      "weight": 0.0
+     },
+     {
+      "field": "amount",
+      "level": "exact",
+      "weight": 5.61
+     },
+     {
+      "field": "time",
+      "level": "web:<=2m",
+      "weight": 3.36
+     },
+     {
+      "field": "email",
+      "level": "agree",
+      "weight": 0.29
+     },
+     {
+      "field": "phone",
+      "level": "missing",
+      "weight": 0.0
+     },
+     {
+      "field": "fbp",
+      "level": "missing",
+      "weight": 0.0
+     },
+     {
+      "field": "event_name",
+      "level": "same",
+      "weight": 0.23
+     }
+    ],
+    "weight": 24.54,
+    "posterior": 1.0,
+    "decision": "merged"
+   },
+   {
+    "a": "e051941",
+    "b": "e051943",
+    "sources": [
+     "pixel",
+     "server"
+    ],
+    "explain": [
+     {
+      "field": "event_id",
+      "level": "agree",
+      "weight": 15.06
+     },
+     {
+      "field": "order_id",
+      "level": "missing",
+      "weight": 0.0
+     },
+     {
+      "field": "amount",
+      "level": "close",
+      "weight": 2.94
+     },
+     {
+      "field": "time",
+      "level": "web:<=2m",
+      "weight": 3.36
+     },
+     {
+      "field": "email",
+      "level": "missing",
+      "weight": 0.0
+     },
+     {
+      "field": "phone",
+      "level": "missing",
+      "weight": 0.0
+     },
+     {
+      "field": "fbp",
+      "level": "missing",
+      "weight": 0.0
+     },
+     {
+      "field": "event_name",
+      "level": "same",
+      "weight": 0.23
+     }
+    ],
+    "weight": 21.58,
+    "posterior": 1.0,
+    "decision": "merged"
+   },
+   {
+    "a": "e051938",
+    "b": "e051944",
+    "sources": [
+     "server",
+     "bnpl"
+    ],
+    "explain": [
+     {
+      "field": "event_id",
+      "level": "missing",
+      "weight": 0.0
+     },
+     {
+      "field": "order_id",
+      "level": "equal",
+      "weight": 14.45
+     },
+     {
+      "field": "amount",
+      "level": "instalment",
+      "weight": 4.61
+     },
+     {
+      "field": "time",
+      "level": "web:<=30m",
+      "weight": -1.26
+     },
+     {
+      "field": "email",
+      "level": "agree",
+      "weight": 0.29
+     },
+     {
+      "field": "phone",
+      "level": "agree",
+      "weight": 0.26
+     },
+     {
+      "field": "fbp",
+      "level": "missing",
+      "weight": 0.0
+     },
+     {
+      "field": "event_name",
+      "level": "same",
+      "weight": 0.23
+     }
+    ],
+    "weight": 18.59,
+    "posterior": 1.0,
+    "decision": "merged"
+   },
+   {
+    "a": "e051938",
+    "b": "e052656",
+    "sources": [
+     "server",
+     "crm"
+    ],
+    "explain": [
+     {
+      "field": "event_id",
+      "level": "missing",
+      "weight": 0.0
+     },
+     {
+      "field": "order_id",
+      "level": "equal",
+      "weight": 14.45
+     },
+     {
+      "field": "amount",
+      "level": "close",
+      "weight": 2.94
+     },
+     {
+      "field": "time",
+      "level": "offline:2-8d",
+      "weight": 0.61
+     },
+     {
+      "field": "email",
+      "level": "agree",
+      "weight": 0.29
+     },
+     {
+      "field": "phone",
+      "level": "missing",
+      "weight": 0.0
+     },
+     {
+      "field": "fbp",
+      "level": "missing",
+      "weight": 0.0
+     },
+     {
+      "field": "event_name",
+      "level": "same",
+      "weight": 0.23
+     }
+    ],
+    "weight": 18.52,
+    "posterior": 1.0,
+    "decision": "merged"
+   },
+   {
+    "a": "e051942",
+    "b": "e051943",
+    "sources": [
+     "pixel",
+     "server"
+    ],
+    "explain": [
+     {
+      "field": "event_id",
+      "level": "agree",
+      "weight": 15.06
+     },
+     {
+      "field": "order_id",
+      "level": "missing",
+      "weight": 0.0
+     },
+     {
+      "field": "amount",
+      "level": "close",
+      "weight": 2.94
+     },
+     {
+      "field": "time",
+      "level": "web:<=2m",
+      "weight": 3.36
+     },
+     {
+      "field": "email",
+      "level": "missing",
+      "weight": 0.0
+     },
+     {
+      "field": "phone",
+      "level": "missing",
+      "weight": 0.0
+     },
+     {
+      "field": "fbp",
+      "level": "missing",
+      "weight": 0.0
+     },
+     {
+      "field": "event_name",
+      "level": "same",
+      "weight": 0.23
+     }
+    ],
+    "weight": 21.58,
+    "posterior": 1.0,
+    "decision": "same cluster via another pair"
+   },
+   {
+    "a": "e051944",
+    "b": "e052656",
+    "sources": [
+     "bnpl",
+     "crm"
+    ],
+    "explain": [
+     {
+      "field": "event_id",
+      "level": "missing",
+      "weight": 0.0
+     },
+     {
+      "field": "order_id",
+      "level": "equal",
+      "weight": 14.45
+     },
+     {
+      "field": "amount",
+      "level": "different",
+      "weight": -6.47
+     },
+     {
+      "field": "time",
+      "level": "offline:2-8d",
+      "weight": 0.61
+     },
+     {
+      "field": "email",
+      "level": "agree",
+      "weight": 0.29
+     },
+     {
+      "field": "phone",
+      "level": "missing",
+      "weight": 0.0
+     },
+     {
+      "field": "fbp",
+      "level": "missing",
+      "weight": 0.0
+     },
+     {
+      "field": "event_name",
+      "level": "same",
+      "weight": 0.23
+     }
+    ],
+    "weight": 9.11,
+    "posterior": 0.9977,
+    "decision": "same cluster via another pair"
+   }
+  ],
+  "clusters": [
+   {
+    "id": 21927,
+    "members": [
+     "e051937",
+     "e051938",
+     "e051944",
+     "e052656"
+    ],
+    "confidence": 1.0,
+    "canonical": {
+     "event_name": "Purchase",
+     "order_key": "581004",
+     "value_gbp": 335.2,
+     "value_from": "server",
+     "event_id": "jr_c4585f3a591577f9",
+     "sources": [
+      "server",
+      "pixel",
+      "bnpl",
+      "crm"
+     ],
+     "time": "2011-12-07 08:41:08"
+    },
+    "plan": {
+     "meta": [
+      {
+       "uid": "e051938",
+       "action": "send",
+       "reason": "one web event, event_id jr_c4585f3a591577f9"
+      },
+      {
+       "uid": "e051937",
+       "action": "suppress",
+       "reason": "copy of e051938"
+      },
+      {
+       "uid": "e051944",
+       "action": "suppress",
+       "reason": "copy of e051938"
+      },
+      {
+       "uid": "e052656",
+       "action": "suppress",
+       "reason": "Meta never merges offline with web events"
+      }
+     ],
+     "tiktok": [
+      {
+       "uid": "e051938",
+       "action": "send",
+       "reason": "one web event, event_id jr_c4585f3a591577f9"
+      },
+      {
+       "uid": "e051937",
+       "action": "suppress",
+       "reason": "copy of e051938"
+      }
+     ],
+     "google": [
+      {
+       "uid": "e051938",
+       "action": "send",
+       "reason": "one web event, event_id jr_c4585f3a591577f9"
+      },
+      {
+       "uid": "e051937",
+       "action": "suppress",
+       "reason": "copy of e051938"
+      },
+      {
+       "uid": "e052656",
+       "action": "suppress",
+       "reason": "already counted from the web copy"
+      }
+     ]
+    }
+   },
+   {
+    "id": 21928,
+    "members": [
+     "e051941",
+     "e051942",
+     "e051943"
+    ],
+    "confidence": 1.0,
+    "canonical": {
+     "event_name": "Purchase",
+     "order_key": "581005",
+     "value_gbp": 83.62,
+     "value_from": "server",
+     "event_id": "jr_f0265a49f1ac6265",
+     "sources": [
+      "server",
+      "pixel"
+     ],
+     "time": "2011-12-07 08:45:17"
+    },
+    "plan": {
+     "meta": [
+      {
+       "uid": "e051943",
+       "action": "send",
+       "reason": "one web event, event_id jr_f0265a49f1ac6265"
+      },
+      {
+       "uid": "e051941",
+       "action": "suppress",
+       "reason": "copy of e051943"
+      },
+      {
+       "uid": "e051942",
+       "action": "suppress",
+       "reason": "copy of e051943"
+      }
+     ],
+     "tiktok": [
+      {
+       "uid": "e051943",
+       "action": "send",
+       "reason": "one web event, event_id jr_f0265a49f1ac6265"
+      },
+      {
+       "uid": "e051941",
+       "action": "suppress",
+       "reason": "copy of e051943"
+      },
+      {
+       "uid": "e051942",
+       "action": "suppress",
+       "reason": "copy of e051943"
+      }
+     ],
+     "google": [
+      {
+       "uid": "e051943",
+       "action": "send",
+       "reason": "one web event, event_id jr_f0265a49f1ac6265"
+      },
+      {
+       "uid": "e051941",
+       "action": "suppress",
+       "reason": "copy of e051943"
+      },
+      {
+       "uid": "e051942",
+       "action": "suppress",
+       "reason": "copy of e051943"
+      }
+     ]
+    }
+   }
+  ],
+  "threshold": 0.8829,
+  "true_orders": 2,
+  "native": {
+   "meta": 4,
+   "tiktok": 2,
+   "google": 6
+  },
+  "engine": {
+   "meta": 2,
+   "tiktok": 2,
+   "google": 2
+  }
+ }
+]

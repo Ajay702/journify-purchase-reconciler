@@ -1,0 +1,5570 @@
+{
+ "generated_at": "2026-12-17",
+ "orders": 18532,
+ "refunds": 3654,
+ "customers": 4371,
+ "labels": {
+  "engine": "This engine (Fellegi-Sunter + EM)",
+  "exact_event_id": "Exact event_id + name",
+  "exact_order_id": "Exact raw order id",
+  "customer_amount_24h": "Customer + amount + 24 h"
+ },
+ "profiles": {
+  "default": {
+   "profile": {
+    "pixel": {
+     "fire_rate": 0.9,
+     "event_id_coverage": 0.65,
+     "order_id_rate": 0.8,
+     "email_rate": 0.6,
+     "phone_rate": 0.3,
+     "reload_rate": 0.05,
+     "reload_gap_s": [
+      3,
+      240
+     ],
+     "fbp_churn": 0.25,
+     "display_rounding": 0.1,
+     "jitter_s": [
+      -5,
+      25
+     ]
+    },
+    "server": {
+     "fire_rate": 0.99,
+     "email_rate": 0.98,
+     "phone_rate": 0.6,
+     "fbp_rate": 0.5,
+     "latency_s": [
+      2,
+      90
+     ]
+    },
+    "bnpl": {
+     "share": 0.12,
+     "min_total": 50,
+     "four_instalments": 0.75,
+     "delay_s": [
+      60,
+      1800
+     ],
+     "ref_rate": 0.9,
+     "retry_rate": 0.05,
+     "email_rate": 0.95,
+     "phone_rate": 0.9
+    },
+    "crm": {
+     "upload_rate": 0.6,
+     "delay_days": [
+      1,
+      6
+     ],
+     "date_only": 0.5,
+     "whole_pound": 0.3,
+     "ex_vat": 0.0,
+     "email_rate": 0.95,
+     "phone_rate": 0.7
+    },
+    "refunds": {
+     "server_rate": 1.0
+    }
+   },
+   "runs": [
+    {
+     "seed": 1,
+     "events": 52688,
+     "methods": {
+      "engine": {
+       "precision": 1.0,
+       "recall": 0.999711796395238,
+       "f1": 0.9998558774292968,
+       "pred_purchases": 18528,
+       "true_purchases": 18522,
+       "count_error": 0.00032393909944930353,
+       "bcubed": {
+        "precision": 1.0,
+        "recall": 0.9998544893207814,
+        "f1": 0.9999272393666662
+       },
+       "hard_negative": {
+        "precision": 1.0,
+        "recall": 0.9998690928131955,
+        "f1": 0.9999345421221444,
+        "orders": 3167,
+        "clusters_mixing_orders": 0
+       },
+       "ci": {
+        "f1": [
+         0.9996512763286373,
+         0.9999779112917476
+        ],
+        "count_error": [
+         0.00010531304302037807,
+         0.0005912706944743066
+        ]
+       }
+      },
+      "exact_event_id": {
+       "precision": 1.0,
+       "recall": 0.2644378921231738,
+       "f1": 0.41826948365039013,
+       "pred_purchases": 37627,
+       "true_purchases": 18522,
+       "count_error": 1.0314760824964906,
+       "bcubed": {
+        "precision": 1.0,
+        "recall": 0.5890632908187261,
+        "f1": 0.7413968898812402
+       },
+       "hard_negative": {
+        "precision": 1.0,
+        "recall": 0.2660034035868569,
+        "f1": 0.42022541619274123,
+        "orders": 3167,
+        "clusters_mixing_orders": 0
+       },
+       "ci": {
+        "f1": [
+         0.413156709020456,
+         0.42315198411339744
+        ],
+        "count_error": [
+         1.020211375027239,
+         1.0429211317117424
+        ]
+       }
+      },
+      "exact_order_id": {
+       "precision": 1.0,
+       "recall": 0.3278870241869333,
+       "f1": 0.49384777200861474,
+       "pred_purchases": 34873,
+       "true_purchases": 18522,
+       "count_error": 0.8827880358492604,
+       "bcubed": {
+        "precision": 1.0,
+        "recall": 0.6288535023786106,
+        "f1": 0.7721424934290253
+       },
+       "hard_negative": {
+        "precision": 1.0,
+        "recall": 0.3300170179342846,
+        "f1": 0.49625984251968513,
+        "orders": 3167,
+        "clusters_mixing_orders": 0
+       },
+       "ci": {
+        "f1": [
+         0.4891173834367759,
+         0.4984032003227216
+        ],
+        "count_error": [
+         0.8724183149382582,
+         0.8927339490374986
+        ]
+       }
+      },
+      "customer_amount_24h": {
+       "precision": 0.9643396324639492,
+       "recall": 0.4106679672778061,
+       "f1": 0.5760308476895329,
+       "pred_purchases": 33671,
+       "true_purchases": 18522,
+       "count_error": 0.8178922362595832,
+       "bcubed": {
+        "precision": 0.9972053363556183,
+        "recall": 0.6693086344770894,
+        "f1": 0.8009991559038013
+       },
+       "hard_negative": {
+        "precision": 0.8327554014403841,
+        "recall": 0.4086922372038225,
+        "f1": 0.5482964524060414,
+        "orders": 3167,
+        "clusters_mixing_orders": 45
+       },
+       "ci": {
+        "f1": [
+         0.5649862454795537,
+         0.5846262228413148
+        ],
+        "count_error": [
+         0.8070157068062828,
+         0.8294081621290574
+        ]
+       }
+      }
+     },
+     "engine_stats": {
+      "events": 52688,
+      "pairs_identity_blocks": 110823,
+      "candidate_pairs": 99214,
+      "same_source_pairs": 11255,
+      "all_pairs": 1387986328,
+      "seconds_blocking": 0.66,
+      "seconds_em": 0.1,
+      "seconds_total": 1.48,
+      "em_iterations": 21
+     },
+     "threshold": {
+      "threshold": 0.8829132802855469,
+      "exp_precision": 0.9977544728201162,
+      "exp_recall": 0.9977612269909589,
+      "exp_fbeta": 0.9977558236469692
+     },
+     "review_queue": 58,
+     "review_true_share": 0.06896551724137931,
+     "destinations": {
+      "engine": {
+       "meta": 18528,
+       "tiktok": 18506,
+       "google": 18524
+      },
+      "native": {
+       "meta": 37627,
+       "tiktok": 24474,
+       "google": 32890
+      },
+      "truth": {
+       "meta": 18522,
+       "tiktok": 18506,
+       "google": 18519
+      }
+     }
+    },
+    {
+     "seed": 2,
+     "events": 52811,
+     "methods": {
+      "engine": {
+       "precision": 1.0,
+       "recall": 0.9999116393116703,
+       "f1": 0.9999558177038461,
+       "pred_purchases": 18527,
+       "true_purchases": 18523,
+       "count_error": 0.00021594774064676348,
+       "bcubed": {
+        "precision": 1.0,
+        "recall": 0.9999242582037833,
+        "f1": 0.9999621276676324
+       },
+       "hard_negative": {
+        "precision": 1.0,
+        "recall": 0.999735659529474,
+        "f1": 0.9998678122934567,
+        "orders": 3170,
+        "clusters_mixing_orders": 0
+       }
+      },
+      "exact_event_id": {
+       "precision": 1.0,
+       "recall": 0.26505997481720384,
+       "f1": 0.4190472864426905,
+       "pred_purchases": 37718,
+       "true_purchases": 18523,
+       "count_error": 1.0362792204286562,
+       "bcubed": {
+        "precision": 1.0,
+        "recall": 0.5878074643538317,
+        "f1": 0.7404014372649945
+       },
+       "hard_negative": {
+        "precision": 1.0,
+        "recall": 0.2700237906423473,
+        "f1": 0.42522635029659694,
+        "orders": 3170,
+        "clusters_mixing_orders": 0
+       }
+      },
+      "exact_order_id": {
+       "precision": 1.0,
+       "recall": 0.32600675959265724,
+       "f1": 0.49171206290502606,
+       "pred_purchases": 35070,
+       "true_purchases": 18523,
+       "count_error": 0.8933218161204989,
+       "bcubed": {
+        "precision": 1.0,
+        "recall": 0.6267639948746293,
+        "f1": 0.7705653639364356
+       },
+       "hard_negative": {
+        "precision": 1.0,
+        "recall": 0.3338620142743854,
+        "f1": 0.5005945303210464,
+        "orders": 3170,
+        "clusters_mixing_orders": 0
+       }
+      },
+      "customer_amount_24h": {
+       "precision": 0.9676163148186103,
+       "recall": 0.4171508096048068,
+       "f1": 0.5829744539631088,
+       "pred_purchases": 33590,
+       "true_purchases": 18523,
+       "count_error": 0.8134211520811964,
+       "bcubed": {
+        "precision": 0.9974379319394817,
+        "recall": 0.6725259257855875,
+        "f1": 0.803374115539329
+       },
+       "hard_negative": {
+        "precision": 0.8466789183512733,
+        "recall": 0.4262490087232355,
+        "f1": 0.567032967032967,
+        "orders": 3170,
+        "clusters_mixing_orders": 41
+       }
+      }
+     },
+     "engine_stats": {
+      "events": 52811,
+      "pairs_identity_blocks": 110915,
+      "candidate_pairs": 98990,
+      "same_source_pairs": 11709,
+      "all_pairs": 1394474455,
+      "seconds_blocking": 0.7,
+      "seconds_em": 0.1,
+      "seconds_total": 1.59,
+      "em_iterations": 23
+     },
+     "threshold": {
+      "threshold": 0.8135978983192352,
+      "exp_precision": 0.9976702217630803,
+      "exp_recall": 0.9984396455827432,
+      "exp_fbeta": 0.9978240116422754
+     },
+     "review_queue": 27,
+     "review_true_share": 0.0,
+     "destinations": {
+      "engine": {
+       "meta": 18527,
+       "tiktok": 18510,
+       "google": 18525
+      },
+      "native": {
+       "meta": 37718,
+       "tiktok": 24552,
+       "google": 33116
+      },
+      "truth": {
+       "meta": 18523,
+       "tiktok": 18510,
+       "google": 18522
+      }
+     }
+    },
+    {
+     "seed": 3,
+     "events": 52850,
+     "methods": {
+      "engine": {
+       "precision": 0.9999559752580951,
+       "recall": 0.9997579118799242,
+       "f1": 0.999856933760331,
+       "pred_purchases": 18534,
+       "true_purchases": 18527,
+       "count_error": 0.00037782695525449345,
+       "bcubed": {
+        "precision": 0.9999747713655,
+        "recall": 0.999837275307474,
+        "f1": 0.9999060186097513
+       },
+       "hard_negative": {
+        "precision": 0.9997393457578522,
+        "recall": 0.9998696558915537,
+        "f1": 0.9998044965786901,
+        "orders": 3167,
+        "clusters_mixing_orders": 1
+       }
+      },
+      "exact_event_id": {
+       "precision": 1.0,
+       "recall": 0.2635899467406136,
+       "f1": 0.4172080466776975,
+       "pred_purchases": 37760,
+       "true_purchases": 18527,
+       "count_error": 1.0381065472013817,
+       "bcubed": {
+        "precision": 1.0,
+        "recall": 0.5872450331124034,
+        "f1": 0.73995510568508
+       },
+       "hard_negative": {
+        "precision": 1.0,
+        "recall": 0.2711157455683003,
+        "f1": 0.4265791632485644,
+        "orders": 3167,
+        "clusters_mixing_orders": 0
+       }
+      },
+      "exact_order_id": {
+       "precision": 1.0,
+       "recall": 0.32717109027686075,
+       "f1": 0.4930352878747678,
+       "pred_purchases": 34987,
+       "true_purchases": 18527,
+       "count_error": 0.8884330976412803,
+       "bcubed": {
+        "precision": 1.0,
+        "recall": 0.6272160201827397,
+        "f1": 0.7709068893167633
+       },
+       "hard_negative": {
+        "precision": 1.0,
+        "recall": 0.3296402502606882,
+        "f1": 0.49583374179002065,
+        "orders": 3167,
+        "clusters_mixing_orders": 0
+       }
+      },
+      "customer_amount_24h": {
+       "precision": 0.9669207238035983,
+       "recall": 0.4104273955719882,
+       "f1": 0.5762533796832754,
+       "pred_purchases": 33778,
+       "true_purchases": 18527,
+       "count_error": 0.8231769849408971,
+       "bcubed": {
+        "precision": 0.9974398225857323,
+        "recall": 0.6685159255754503,
+        "f1": 0.8005067444771046
+       },
+       "hard_negative": {
+        "precision": 0.8416779431664412,
+        "recall": 0.40537017726798746,
+        "f1": 0.5471980293833025,
+        "orders": 3167,
+        "clusters_mixing_orders": 43
+       }
+      }
+     },
+     "engine_stats": {
+      "events": 52850,
+      "pairs_identity_blocks": 110289,
+      "candidate_pairs": 98616,
+      "same_source_pairs": 11429,
+      "all_pairs": 1396534825,
+      "seconds_blocking": 0.73,
+      "seconds_em": 0.13,
+      "seconds_total": 1.6,
+      "em_iterations": 25
+     },
+     "threshold": {
+      "threshold": 0.869787345845515,
+      "exp_precision": 0.9977551541336148,
+      "exp_recall": 0.998564360776959,
+      "exp_fbeta": 0.9979168905241843
+     },
+     "review_queue": 23,
+     "review_true_share": 0.08695652173913043,
+     "destinations": {
+      "engine": {
+       "meta": 18534,
+       "tiktok": 18520,
+       "google": 18532
+      },
+      "native": {
+       "meta": 37760,
+       "tiktok": 24540,
+       "google": 33044
+      },
+      "truth": {
+       "meta": 18527,
+       "tiktok": 18519,
+       "google": 18525
+      }
+     }
+    }
+   ],
+   "aggregate": {
+    "engine": {
+     "count_error": {
+      "mean": 0.00030590459845018683,
+      "sd": 8.243271468427587e-05
+     },
+     "f1": {
+      "mean": 0.9998895429644913,
+      "sd": 5.7398037999769674e-05
+     },
+     "precision": {
+      "mean": 0.9999853250860317,
+      "sd": 2.541769658979911e-05
+     },
+     "recall": {
+      "mean": 0.9997937825289442,
+      "sd": 0.00010463902430676443
+     },
+     "bcubed_f1": {
+      "mean": 0.9999317952146832,
+      "sd": 2.8330609019976382e-05
+     },
+     "hard_negative_f1": {
+      "mean": 0.9998689503314303,
+      "sd": 6.503024058777242e-05
+     },
+     "hard_negative_mixed": {
+      "mean": 0.3333333333333333,
+      "sd": 0.5773502691896257
+     },
+     "ci_seed1": {
+      "f1": [
+       0.9996512763286373,
+       0.9999779112917476
+      ],
+      "count_error": [
+       0.00010531304302037807,
+       0.0005912706944743066
+      ]
+     }
+    },
+    "exact_event_id": {
+     "count_error": {
+      "mean": 1.0352872833755093,
+      "sd": 0.0034247218702773206
+     },
+     "f1": {
+      "mean": 0.4181749389235927,
+      "sd": 0.0009232576873802784
+     },
+     "precision": {
+      "mean": 1.0,
+      "sd": 0.0
+     },
+     "recall": {
+      "mean": 0.2643626045603304,
+      "sd": 0.0007379002638094656
+     },
+     "bcubed_f1": {
+      "mean": 0.7405844776104383,
+      "sd": 0.0007381146544537712
+     },
+     "hard_negative_f1": {
+      "mean": 0.4240103099126342,
+      "sd": 0.0033468778098276228
+     },
+     "hard_negative_mixed": {
+      "mean": 0.0,
+      "sd": 0.0
+     },
+     "ci_seed1": {
+      "f1": [
+       0.413156709020456,
+       0.42315198411339744
+      ],
+      "count_error": [
+       1.020211375027239,
+       1.0429211317117424
+      ]
+     }
+    },
+    "exact_order_id": {
+     "count_error": {
+      "mean": 0.8881809832036799,
+      "sd": 0.00527141375419521
+     },
+     "f1": {
+      "mean": 0.49286504092946953,
+      "sd": 0.001077984861014028
+     },
+     "precision": {
+      "mean": 1.0,
+      "sd": 0.0
+     },
+     "recall": {
+      "mean": 0.32702162468548374,
+      "sd": 0.0009490014269621861
+     },
+     "bcubed_f1": {
+      "mean": 0.7712049155607414,
+      "sd": 0.0008297283234130473
+     },
+     "hard_negative_f1": {
+      "mean": 0.4975627048769174,
+      "sd": 0.0026342673745666277
+     },
+     "hard_negative_mixed": {
+      "mean": 0.0,
+      "sd": 0.0
+     },
+     "ci_seed1": {
+      "f1": [
+       0.4891173834367759,
+       0.4984032003227216
+      ],
+      "count_error": [
+       0.8724183149382582,
+       0.8927339490374986
+      ]
+     }
+    },
+    "customer_amount_24h": {
+     "count_error": {
+      "mean": 0.8181634577605589,
+      "sd": 0.004883568318714064
+     },
+     "f1": {
+      "mean": 0.5784195604453056,
+      "sd": 0.0039462224140249655
+     },
+     "precision": {
+      "mean": 0.9662922236953859,
+      "sd": 0.001726389615021525
+     },
+     "recall": {
+      "mean": 0.4127487241515337,
+      "sd": 0.003814214983433571
+     },
+     "bcubed_f1": {
+      "mean": 0.8016266719734116,
+      "sd": 0.001533227483231021
+     },
+     "hard_negative_f1": {
+      "mean": 0.5541758162741036,
+      "sd": 0.011148155789695724
+     },
+     "hard_negative_mixed": {
+      "mean": 43.0,
+      "sd": 2.0
+     },
+     "ci_seed1": {
+      "f1": [
+       0.5649862454795537,
+       0.5846262228413148
+      ],
+      "count_error": [
+       0.8070157068062828,
+       0.8294081621290574
+      ]
+     }
+    }
+   },
+   "coverage": {
+    "crm": {
+     "events": 11022,
+     "with_event_id": 11022,
+     "shared_with_server": 0,
+     "coverage": 0.0
+    },
+    "pixel": {
+     "events": 17440,
+     "with_event_id": 11408,
+     "shared_with_server": 11282,
+     "coverage": 0.6469
+    },
+    "server": {
+     "events": 21972,
+     "with_event_id": 21972,
+     "shared_with_server": 21972,
+     "coverage": 1.0
+    },
+    "bnpl": {
+     "events": 2254,
+     "with_event_id": 2254,
+     "shared_with_server": 0,
+     "coverage": 0.0
+    }
+   },
+   "model": {
+    "lambda": 0.43796638097625823,
+    "iterations": 21,
+    "fields": {
+     "event_id": {
+      "agree": {
+       "m": 0.9999542108679895,
+       "u": 2.9346409371659208e-05,
+       "weight": 15.06
+      },
+      "disagree": {
+       "m": 4.578913201047798e-05,
+       "u": 0.9999706535906284,
+       "weight": -14.41
+      }
+     },
+     "order_id": {
+      "different": {
+       "m": 0.0010648793796839212,
+       "u": 0.8067690482442951,
+       "weight": -9.57
+      },
+      "equal": {
+       "m": 0.9988098239234737,
+       "u": 4.452251418141521e-05,
+       "weight": 14.45
+      },
+      "near": {
+       "m": 0.00012529669684234219,
+       "u": 0.19318642924152357,
+       "weight": -10.59
+      }
+     },
+     "amount": {
+      "close": {
+       "m": 0.1776007804593694,
+       "u": 0.023159645050267224,
+       "weight": 2.94
+      },
+      "different": {
+       "m": 0.010781886760009459,
+       "u": 0.9577838641420567,
+       "weight": -6.47
+      },
+      "exact": {
+       "m": 0.6937809077773074,
+       "u": 0.014241714745780364,
+       "weight": 5.61
+      },
+      "instalment": {
+       "m": 0.11783642500331384,
+       "u": 0.004814776061895705,
+       "weight": 4.61
+      }
+     },
+     "time": {
+      "offline:0-2d": {
+       "m": 0.051023920709113615,
+       "u": 0.05699983608954104,
+       "weight": -0.16
+      },
+      "offline:2-8d": {
+       "m": 0.20172551716807288,
+       "u": 0.13243950381940212,
+       "weight": 0.61
+      },
+      "offline:outside": {
+       "m": 1.17208893860687e-05,
+       "u": 0.18103274241740475,
+       "weight": -13.91
+      },
+      "offline:same_date": {
+       "m": 0.25213982421778597,
+       "u": 0.05488613259602569,
+       "weight": 2.2
+      },
+      "web:<=2m": {
+       "m": 0.3959373856307921,
+       "u": 0.03865771264148234,
+       "weight": 3.36
+      },
+      "web:<=30m": {
+       "m": 0.09836279093725946,
+       "u": 0.23518692457727366,
+       "weight": -1.26
+      },
+      "web:<=48h": {
+       "m": 1.2726050576753399e-05,
+       "u": 0.04801208616631761,
+       "weight": -11.88
+      },
+      "web:<=6h": {
+       "m": 0.0007745474519209556,
+       "u": 0.031405109238569505,
+       "weight": -5.34
+      },
+      "web:>48h": {
+       "m": 1.1566945092172874e-05,
+       "u": 0.22137995245398334,
+       "weight": -14.22
+      }
+     },
+     "email": {
+      "agree": {
+       "m": 0.9999829104556706,
+       "u": 0.8189219762966513,
+       "weight": 0.29
+      },
+      "disagree": {
+       "m": 1.7089544329498425e-05,
+       "u": 0.18107802370334866,
+       "weight": -13.37
+      }
+     },
+     "phone": {
+      "agree": {
+       "m": 0.9999597424798659,
+       "u": 0.8324481787946091,
+       "weight": 0.26
+      },
+      "disagree": {
+       "m": 4.0257520134079264e-05,
+       "u": 0.16755182120539092,
+       "weight": -12.02
+      }
+     },
+     "fbp": {
+      "agree": {
+       "m": 0.9999399347042135,
+       "u": 0.3481267128643539,
+       "weight": 1.52
+      },
+      "disagree": {
+       "m": 6.006529578658828e-05,
+       "u": 0.6518732871356462,
+       "weight": -13.41
+      }
+     },
+     "event_name": {
+      "different": {
+       "m": 1.6070884340475015e-05,
+       "u": 0.14788229299175554,
+       "weight": -13.17
+      },
+      "same": {
+       "m": 0.9999839291156595,
+       "u": 0.8521177070082444,
+       "weight": 0.23
+      }
+     }
+    }
+   },
+   "misses": {
+    "false_merges": [],
+    "missed_merges": [
+     {
+      "events": [
+       {
+        "uid": "e004830",
+        "source": "crm",
+        "event_name": "Purchase",
+        "event_id": "crm-100989",
+        "order_id": "#INV-540981",
+        "value": 287.46,
+        "currency": "GBP",
+        "ts": 1294790400,
+        "truth": "540981",
+        "faults": [
+         "reformatted_id",
+         "date_only"
+        ],
+        "em": true,
+        "ph": false,
+        "fbp": false
+       },
+       {
+        "uid": "e004923",
+        "source": "pixel",
+        "event_name": "Purchase",
+        "event_id": "sh_50ff8f671b3a",
+        "order_id": null,
+        "value": 287.46,
+        "currency": "GBP",
+        "ts": 1294845900,
+        "truth": "540981",
+        "faults": [
+         "no_order_id"
+        ],
+        "em": false,
+        "ph": false,
+        "fbp": true
+       }
+      ],
+      "pair_weight": 8.04,
+      "posterior": 0.9951,
+      "explain": [
+       {
+        "field": "event_id",
+        "level": "missing",
+        "weight": 0.0
+       },
+       {
+        "field": "order_id",
+        "level": "missing",
+        "weight": 0.0
+       },
+       {
+        "field": "amount",
+        "level": "exact",
+        "weight": 5.61
+       },
+       {
+        "field": "time",
+        "level": "offline:same_date",
+        "weight": 2.2
+       },
+       {
+        "field": "email",
+        "level": "missing",
+        "weight": 0.0
+       },
+       {
+        "field": "phone",
+        "level": "missing",
+        "weight": 0.0
+       },
+       {
+        "field": "fbp",
+        "level": "missing",
+        "weight": 0.0
+       },
+       {
+        "field": "event_name",
+        "level": "same",
+        "weight": 0.23
+       }
+      ],
+      "status": "never compared"
+     },
+     {
+      "events": [
+       {
+        "uid": "e005827",
+        "source": "pixel",
+        "event_name": "Purchase",
+        "event_id": "sh_03f1619b50b8",
+        "order_id": null,
+        "value": 163.0,
+        "currency": "GBP",
+        "ts": 1295786473,
+        "truth": "541845",
+        "faults": [
+         "no_order_id"
+        ],
+        "em": false,
+        "ph": false,
+        "fbp": true
+       },
+       {
+        "uid": "e006164",
+        "source": "crm",
+        "event_name": "Purchase",
+        "event_id": "crm-101183",
+        "order_id": "INV541845",
+        "value": 163.0,
+        "currency": "GBP",
+        "ts": 1296022828,
+        "truth": "541845",
+        "faults": [
+         "reformatted_id",
+         "upload_time"
+        ],
+        "em": true,
+        "ph": false,
+        "fbp": false
+       }
+      ],
+      "pair_weight": 6.44,
+      "posterior": 0.9855,
+      "explain": [
+       {
+        "field": "event_id",
+        "level": "missing",
+        "weight": 0.0
+       },
+       {
+        "field": "order_id",
+        "level": "missing",
+        "weight": 0.0
+       },
+       {
+        "field": "amount",
+        "level": "exact",
+        "weight": 5.61
+       },
+       {
+        "field": "time",
+        "level": "offline:2-8d",
+        "weight": 0.61
+       },
+       {
+        "field": "email",
+        "level": "missing",
+        "weight": 0.0
+       },
+       {
+        "field": "phone",
+        "level": "missing",
+        "weight": 0.0
+       },
+       {
+        "field": "fbp",
+        "level": "missing",
+        "weight": 0.0
+       },
+       {
+        "field": "event_name",
+        "level": "same",
+        "weight": 0.23
+       }
+      ],
+      "status": "never compared"
+     },
+     {
+      "events": [
+       {
+        "uid": "e008825",
+        "source": "crm",
+        "event_name": "Purchase",
+        "event_id": "crm-101847",
+        "order_id": "544572.0",
+        "value": 558.59,
+        "currency": "GBP",
+        "ts": 1298246400,
+        "truth": "544572",
+        "faults": [
+         "reformatted_id",
+         "date_only"
+        ],
+        "em": true,
+        "ph": true,
+        "fbp": false
+       },
+       {
+        "uid": "e008879",
+        "source": "pixel",
+        "event_name": "Purchase",
+        "event_id": "sh_aa6cff3c4ff5",
+        "order_id": null,
+        "value": 558.59,
+        "currency": "GBP",
+        "ts": 1298294480,
+        "truth": "544572",
+        "faults": [
+         "no_order_id"
+        ],
+        "em": false,
+        "ph": false,
+        "fbp": true
+       }
+      ],
+      "pair_weight": 8.04,
+      "posterior": 0.9951,
+      "explain": [
+       {
+        "field": "event_id",
+        "level": "missing",
+        "weight": 0.0
+       },
+       {
+        "field": "order_id",
+        "level": "missing",
+        "weight": 0.0
+       },
+       {
+        "field": "amount",
+        "level": "exact",
+        "weight": 5.61
+       },
+       {
+        "field": "time",
+        "level": "offline:same_date",
+        "weight": 2.2
+       },
+       {
+        "field": "email",
+        "level": "missing",
+        "weight": 0.0
+       },
+       {
+        "field": "phone",
+        "level": "missing",
+        "weight": 0.0
+       },
+       {
+        "field": "fbp",
+        "level": "missing",
+        "weight": 0.0
+       },
+       {
+        "field": "event_name",
+        "level": "same",
+        "weight": 0.23
+       }
+      ],
+      "status": "never compared"
+     },
+     {
+      "events": [
+       {
+        "uid": "e033151",
+        "source": "crm",
+        "event_name": "Purchase",
+        "event_id": "crm-106938",
+        "order_id": "INV565469",
+        "value": 591.3,
+        "currency": "GBP",
+        "ts": 1315180800,
+        "truth": "565469",
+        "faults": [
+         "reformatted_id",
+         "date_only"
+        ],
+        "em": true,
+        "ph": true,
+        "fbp": false
+       },
+       {
+        "uid": "e033201",
+        "source": "pixel",
+        "event_name": "Purchase",
+        "event_id": "sh_0d8c7653b935",
+        "order_id": null,
+        "value": 591.3,
+        "currency": "GBP",
+        "ts": 1315216803,
+        "truth": "565469",
+        "faults": [
+         "no_order_id"
+        ],
+        "em": false,
+        "ph": false,
+        "fbp": true
+       }
+      ],
+      "pair_weight": 8.04,
+      "posterior": 0.9951,
+      "explain": [
+       {
+        "field": "event_id",
+        "level": "missing",
+        "weight": 0.0
+       },
+       {
+        "field": "order_id",
+        "level": "missing",
+        "weight": 0.0
+       },
+       {
+        "field": "amount",
+        "level": "exact",
+        "weight": 5.61
+       },
+       {
+        "field": "time",
+        "level": "offline:same_date",
+        "weight": 2.2
+       },
+       {
+        "field": "email",
+        "level": "missing",
+        "weight": 0.0
+       },
+       {
+        "field": "phone",
+        "level": "missing",
+        "weight": 0.0
+       },
+       {
+        "field": "fbp",
+        "level": "missing",
+        "weight": 0.0
+       },
+       {
+        "field": "event_name",
+        "level": "same",
+        "weight": 0.23
+       }
+      ],
+      "status": "never compared"
+     },
+     {
+      "events": [
+       {
+        "uid": "e044258",
+        "source": "pixel",
+        "event_name": "Purchase",
+        "event_id": "sh_9e330324d9ed",
+        "order_id": null,
+        "value": 25.0,
+        "currency": "GBP",
+        "ts": 1320657261,
+        "truth": "574752",
+        "faults": [
+         "rounded",
+         "no_order_id"
+        ],
+        "em": false,
+        "ph": false,
+        "fbp": true
+       },
+       {
+        "uid": "e045648",
+        "source": "crm",
+        "event_name": "Purchase",
+        "event_id": "crm-109252",
+        "order_id": "Order 574752",
+        "value": 24.96,
+        "currency": "GBP",
+        "ts": 1321059533,
+        "truth": "574752",
+        "faults": [
+         "reformatted_id",
+         "upload_time"
+        ],
+        "em": true,
+        "ph": true,
+        "fbp": false
+       }
+      ],
+      "pair_weight": 3.78,
+      "posterior": 0.9144,
+      "explain": [
+       {
+        "field": "event_id",
+        "level": "missing",
+        "weight": 0.0
+       },
+       {
+        "field": "order_id",
+        "level": "missing",
+        "weight": 0.0
+       },
+       {
+        "field": "amount",
+        "level": "close",
+        "weight": 2.94
+       },
+       {
+        "field": "time",
+        "level": "offline:2-8d",
+        "weight": 0.61
+       },
+       {
+        "field": "email",
+        "level": "missing",
+        "weight": 0.0
+       },
+       {
+        "field": "phone",
+        "level": "missing",
+        "weight": 0.0
+       },
+       {
+        "field": "fbp",
+        "level": "missing",
+        "weight": 0.0
+       },
+       {
+        "field": "event_name",
+        "level": "same",
+        "weight": 0.23
+       }
+      ],
+      "status": "never compared"
+     },
+     {
+      "events": [
+       {
+        "uid": "e049939",
+        "source": "pixel",
+        "event_name": "Purchase",
+        "event_id": "sh_d18c756432d4",
+        "order_id": "579413",
+        "value": 424.0,
+        "currency": "GBP",
+        "ts": 1322571019,
+        "truth": "579413",
+        "faults": [
+         "rounded"
+        ],
+        "em": false,
+        "ph": false,
+        "fbp": true
+       },
+       {
+        "uid": "e049940",
+        "source": "server",
+        "event_name": "Purchase",
+        "event_id": "sh_d18c756432d4",
+        "order_id": "579413",
+        "value": 424.29,
+        "currency": "GBP",
+        "ts": 1322571053,
+        "truth": "579413",
+        "faults": [],
+        "em": true,
+        "ph": false,
+        "fbp": false
+       },
+       {
+        "uid": "e049941",
+        "source": "pixel",
+        "event_name": "Purchase",
+        "event_id": "sh_d18c756432d4",
+        "order_id": "579413",
+        "value": 424.0,
+        "currency": "GBP",
+        "ts": 1322571078,
+        "truth": "579413",
+        "faults": [
+         "rounded",
+         "reload"
+        ],
+        "em": false,
+        "ph": false,
+        "fbp": true
+       },
+       {
+        "uid": "e049958",
+        "source": "bnpl",
+        "event_name": "Purchase",
+        "event_id": "pay_52166be8cff3f0b6",
+        "order_id": null,
+        "value": 106.07,
+        "currency": "GBP",
+        "ts": 1322572509,
+        "truth": "579413",
+        "faults": [
+         "instalment_1_of_4",
+         "no_order_id"
+        ],
+        "em": true,
+        "ph": true,
+        "fbp": false
+       },
+       {
+        "uid": "e049968",
+        "source": "bnpl",
+        "event_name": "Purchase",
+        "event_id": "pay_52166be8cff3f0b6",
+        "order_id": null,
+        "value": 106.07,
+        "currency": "GBP",
+        "ts": 1322573042,
+        "truth": "579413",
+        "faults": [
+         "instalment_1_of_4",
+         "no_order_id",
+         "retry"
+        ],
+        "em": true,
+        "ph": true,
+        "fbp": false
+       },
+       {
+        "uid": "e051031",
+        "source": "crm",
+        "event_name": "Purchase",
+        "event_id": "crm-110458",
+        "order_id": "579413.0",
+        "value": 424.29,
+        "currency": "GBP",
+        "ts": 1322857683,
+        "truth": "579413",
+        "faults": [
+         "reformatted_id",
+         "upload_time"
+        ],
+        "em": true,
+        "ph": true,
+        "fbp": false
+       }
+      ],
+      "pair_weight": 6.0,
+      "posterior": 0.9804,
+      "explain": [
+       {
+        "field": "event_id",
+        "level": "missing",
+        "weight": 0.0
+       },
+       {
+        "field": "order_id",
+        "level": "missing",
+        "weight": 0.0
+       },
+       {
+        "field": "amount",
+        "level": "instalment",
+        "weight": 4.61
+       },
+       {
+        "field": "time",
+        "level": "offline:2-8d",
+        "weight": 0.61
+       },
+       {
+        "field": "email",
+        "level": "agree",
+        "weight": 0.29
+       },
+       {
+        "field": "phone",
+        "level": "agree",
+        "weight": 0.26
+       },
+       {
+        "field": "fbp",
+        "level": "missing",
+        "weight": 0.0
+       },
+       {
+        "field": "event_name",
+        "level": "same",
+        "weight": 0.23
+       }
+      ],
+      "status": "refused: another member contradicts it"
+     }
+    ],
+    "n_false_merges": 0,
+    "n_missed_merges": 6
+   }
+  },
+  "stress": {
+   "profile": {
+    "pixel": {
+     "fire_rate": 0.9,
+     "event_id_coverage": 0.65,
+     "order_id_rate": 0.3,
+     "email_rate": 0.3,
+     "phone_rate": 0.1,
+     "reload_rate": 0.1,
+     "reload_gap_s": [
+      3,
+      240
+     ],
+     "fbp_churn": 0.5,
+     "display_rounding": 0.3,
+     "jitter_s": [
+      -30,
+      120
+     ]
+    },
+    "server": {
+     "fire_rate": 0.97,
+     "email_rate": 0.9,
+     "phone_rate": 0.4,
+     "fbp_rate": 0.2,
+     "latency_s": [
+      2,
+      600
+     ]
+    },
+    "bnpl": {
+     "share": 0.25,
+     "min_total": 50,
+     "four_instalments": 0.6,
+     "delay_s": [
+      60,
+      3600
+     ],
+     "ref_rate": 0.5,
+     "retry_rate": 0.1,
+     "email_rate": 0.9,
+     "phone_rate": 0.7
+    },
+    "crm": {
+     "upload_rate": 0.8,
+     "delay_days": [
+      1,
+      6
+     ],
+     "date_only": 0.5,
+     "whole_pound": 0.4,
+     "ex_vat": 0.15,
+     "email_rate": 0.7,
+     "phone_rate": 0.4
+    },
+    "refunds": {
+     "server_rate": 1.0
+    }
+   },
+   "runs": [
+    {
+     "seed": 1,
+     "events": 59659,
+     "methods": {
+      "engine": {
+       "precision": 0.9995465513611557,
+       "recall": 0.9908175878509624,
+       "f1": 0.9951629286854453,
+       "pred_purchases": 18843,
+       "true_purchases": 18519,
+       "count_error": 0.017495545115826988,
+       "bcubed": {
+        "precision": 0.9997385138872593,
+        "recall": 0.9933393676282444,
+        "f1": 0.9965286679346915
+       },
+       "hard_negative": {
+        "precision": 0.9975347598856129,
+        "recall": 0.9885664028144239,
+        "f1": 0.9930303327770689,
+        "orders": 3167,
+        "clusters_mixing_orders": 10
+       },
+       "ci": {
+        "f1": [
+         0.9944703990196828,
+         0.9958054529112154
+        ],
+        "count_error": [
+         0.015325879465503137,
+         0.019338842975206612
+        ]
+       }
+      },
+      "exact_event_id": {
+       "precision": 1.0,
+       "recall": 0.20917278024818198,
+       "f1": 0.34597666051538045,
+       "pred_purchases": 44002,
+       "true_purchases": 18519,
+       "count_error": 1.3760462227982073,
+       "bcubed": {
+        "precision": 1.0,
+        "recall": 0.5096325226144672,
+        "f1": 0.675174275832183
+       },
+       "hard_negative": {
+        "precision": 1.0,
+        "recall": 0.2147952702042412,
+        "f1": 0.3536320489099831,
+        "orders": 3167,
+        "clusters_mixing_orders": 0
+       },
+       "ci": {
+        "f1": [
+         0.34177369039419847,
+         0.35025839145050425
+        ],
+        "count_error": [
+         1.365120227857808,
+         1.3864849833147943
+        ]
+       }
+      },
+      "exact_order_id": {
+       "precision": 1.0,
+       "recall": 0.10200183006116258,
+       "f1": 0.18512098125191198,
+       "pred_purchases": 50156,
+       "true_purchases": 18519,
+       "count_error": 1.708353582806847,
+       "bcubed": {
+        "precision": 1.0,
+        "recall": 0.4378808450246445,
+        "f1": 0.6090641606914785
+       },
+       "hard_negative": {
+        "precision": 1.0,
+        "recall": 0.10612723541483436,
+        "f1": 0.19188974291015107,
+        "orders": 3167,
+        "clusters_mixing_orders": 0
+       },
+       "ci": {
+        "f1": [
+         0.18047285464098076,
+         0.1895504937384665
+        ],
+        "count_error": [
+         1.6955906369080023,
+         1.7192779703923835
+        ]
+       }
+      },
+      "customer_amount_24h": {
+       "precision": 0.9749884205650764,
+       "recall": 0.1689595941759106,
+       "f1": 0.2880089754816112,
+       "pred_purchases": 46911,
+       "true_purchases": 18519,
+       "count_error": 1.5331281386683946,
+       "bcubed": {
+        "precision": 0.9983078995690876,
+        "recall": 0.4824927225284377,
+        "f1": 0.6505619854514244
+       },
+       "hard_negative": {
+        "precision": 0.87851929092805,
+        "recall": 0.16466334408286915,
+        "f1": 0.27734342852440125,
+        "orders": 3167,
+        "clusters_mixing_orders": 39
+       },
+       "ci": {
+        "f1": [
+         0.2820502224609832,
+         0.29339722359241777
+        ],
+        "count_error": [
+         1.5195271268735486,
+         1.5445647990322757
+        ]
+       }
+      }
+     },
+     "engine_stats": {
+      "events": 59659,
+      "pairs_identity_blocks": 99474,
+      "candidate_pairs": 99707,
+      "same_source_pairs": 14434,
+      "all_pairs": 1779568311,
+      "seconds_blocking": 0.76,
+      "seconds_em": 0.08,
+      "seconds_total": 2.0,
+      "em_iterations": 23
+     },
+     "threshold": {
+      "threshold": 0.8984837829310626,
+      "exp_precision": 0.9955969583096563,
+      "exp_recall": 0.9691332931639306,
+      "exp_fbeta": 0.990189232362979
+     },
+     "review_queue": 333,
+     "review_true_share": 0.1021021021021021,
+     "destinations": {
+      "engine": {
+       "meta": 18843,
+       "tiktok": 18479,
+       "google": 18736
+      },
+      "native": {
+       "meta": 44002,
+       "tiktok": 24749,
+       "google": 45789
+      },
+      "truth": {
+       "meta": 18519,
+       "tiktok": 18475,
+       "google": 18517
+      }
+     }
+    },
+    {
+     "seed": 2,
+     "events": 59505,
+     "methods": {
+      "engine": {
+       "precision": 0.9995770225642193,
+       "recall": 0.9914158935054458,
+       "f1": 0.9954797317002041,
+       "pred_purchases": 18823,
+       "true_purchases": 18522,
+       "count_error": 0.016250944822373395,
+       "bcubed": {
+        "precision": 0.9997636052992749,
+        "recall": 0.9937758731759262,
+        "f1": 0.9967607469561915
+       },
+       "hard_negative": {
+        "precision": 0.9983333333333333,
+        "recall": 0.9914321877129783,
+        "f1": 0.9948707928288798,
+        "orders": 3171,
+        "clusters_mixing_orders": 6
+       }
+      },
+      "exact_event_id": {
+       "precision": 1.0,
+       "recall": 0.21047196450181524,
+       "f1": 0.34775190285127766,
+       "pred_purchases": 43856,
+       "true_purchases": 18522,
+       "count_error": 1.367778857574776,
+       "bcubed": {
+        "precision": 1.0,
+        "recall": 0.5115676553789298,
+        "f1": 0.6768703386295821
+       },
+       "hard_negative": {
+        "precision": 1.0,
+        "recall": 0.22032908188102424,
+        "f1": 0.3610978139460667,
+        "orders": 3171,
+        "clusters_mixing_orders": 0
+       }
+      },
+      "exact_order_id": {
+       "precision": 1.0,
+       "recall": 0.10217022993142397,
+       "f1": 0.18539827543297174,
+       "pred_purchases": 50041,
+       "true_purchases": 18522,
+       "count_error": 1.7017060792570997,
+       "bcubed": {
+        "precision": 1.0,
+        "recall": 0.439426378735552,
+        "f1": 0.6105576293822839
+       },
+       "hard_negative": {
+        "precision": 1.0,
+        "recall": 0.10125596339207478,
+        "f1": 0.18389178675625498,
+        "orders": 3171,
+        "clusters_mixing_orders": 0
+       }
+      },
+      "customer_amount_24h": {
+       "precision": 0.9578139114724481,
+       "recall": 0.171085114965712,
+       "f1": 0.2903141898829489,
+       "pred_purchases": 46684,
+       "true_purchases": 18522,
+       "count_error": 1.5204621531152143,
+       "bcubed": {
+        "precision": 0.9981275149613951,
+        "recall": 0.4845491975462709,
+        "f1": 0.6523902106824206
+       },
+       "hard_negative": {
+        "precision": 0.8089430894308943,
+        "recall": 0.17437445234154417,
+        "f1": 0.28690428514217065,
+        "orders": 3171,
+        "clusters_mixing_orders": 38
+       }
+      }
+     },
+     "engine_stats": {
+      "events": 59505,
+      "pairs_identity_blocks": 99615,
+      "candidate_pairs": 99420,
+      "same_source_pairs": 14980,
+      "all_pairs": 1770392760,
+      "seconds_blocking": 1.11,
+      "seconds_em": 0.14,
+      "seconds_total": 2.63,
+      "em_iterations": 26
+     },
+     "threshold": {
+      "threshold": 0.8933420975897536,
+      "exp_precision": 0.9950191054142994,
+      "exp_recall": 0.9693905121372582,
+      "exp_fbeta": 0.98978554661871
+     },
+     "review_queue": 328,
+     "review_true_share": 0.0975609756097561,
+     "destinations": {
+      "engine": {
+       "meta": 18823,
+       "tiktok": 18475,
+       "google": 18718
+      },
+      "native": {
+       "meta": 43856,
+       "tiktok": 24742,
+       "google": 45750
+      },
+      "truth": {
+       "meta": 18522,
+       "tiktok": 18470,
+       "google": 18518
+      }
+     }
+    },
+    {
+     "seed": 3,
+     "events": 59715,
+     "methods": {
+      "engine": {
+       "precision": 0.9992902538955383,
+       "recall": 0.9912317194150213,
+       "f1": 0.9952446743565853,
+       "pred_purchases": 18817,
+       "true_purchases": 18524,
+       "count_error": 0.01581731807385014,
+       "bcubed": {
+        "precision": 0.999643863909124,
+        "recall": 0.9937726422730209,
+        "f1": 0.9966996068188575
+       },
+       "hard_negative": {
+        "precision": 0.996367206676485,
+        "recall": 0.9897590948990539,
+        "f1": 0.9930521577453763,
+        "orders": 3172,
+        "clusters_mixing_orders": 11
+       }
+      },
+      "exact_event_id": {
+       "precision": 1.0,
+       "recall": 0.21037473199142373,
+       "f1": 0.34761917351875843,
+       "pred_purchases": 43973,
+       "true_purchases": 18524,
+       "count_error": 1.373839343554308,
+       "bcubed": {
+        "precision": 1.0,
+        "recall": 0.5102721259313374,
+        "f1": 0.6757353422207519
+       },
+       "hard_negative": {
+        "precision": 1.0,
+        "recall": 0.21583926655612992,
+        "f1": 0.3550457243702872,
+        "orders": 3172,
+        "clusters_mixing_orders": 0
+       }
+      },
+      "exact_order_id": {
+       "precision": 1.0,
+       "recall": 0.10299529584946718,
+       "f1": 0.18675563937042142,
+       "pred_purchases": 50134,
+       "true_purchases": 18524,
+       "count_error": 1.7064348952709998,
+       "bcubed": {
+        "precision": 1.0,
+        "recall": 0.43863518378953703,
+        "f1": 0.6097934886231817
+       },
+       "hard_negative": {
+        "precision": 1.0,
+        "recall": 0.10562762118404369,
+        "f1": 0.1910726887791108,
+        "orders": 3172,
+        "clusters_mixing_orders": 0
+       }
+      },
+      "customer_amount_24h": {
+       "precision": 0.9738568129330254,
+       "recall": 0.16867739767672565,
+       "f1": 0.28754960926312345,
+       "pred_purchases": 46991,
+       "true_purchases": 18524,
+       "count_error": 1.5367631181170374,
+       "bcubed": {
+        "precision": 0.9982770499051792,
+        "recall": 0.4813888191128548,
+        "f1": 0.6495512537843929
+       },
+       "hard_negative": {
+        "precision": 0.8791708796764408,
+        "recall": 0.1696088949575734,
+        "f1": 0.2843594146022402,
+        "orders": 3172,
+        "clusters_mixing_orders": 38
+       }
+      }
+     },
+     "engine_stats": {
+      "events": 59715,
+      "pairs_identity_blocks": 100714,
+      "candidate_pairs": 100389,
+      "same_source_pairs": 14800,
+      "all_pairs": 1782910755,
+      "seconds_blocking": 1.04,
+      "seconds_em": 0.12,
+      "seconds_total": 2.62,
+      "em_iterations": 22
+     },
+     "threshold": {
+      "threshold": 0.9071301733347471,
+      "exp_precision": 0.9953781576733631,
+      "exp_recall": 0.9697330623137391,
+      "exp_fbeta": 0.9901411978490282
+     },
+     "review_queue": 345,
+     "review_true_share": 0.16231884057971013,
+     "destinations": {
+      "engine": {
+       "meta": 18817,
+       "tiktok": 18485,
+       "google": 18715
+      },
+      "native": {
+       "meta": 43973,
+       "tiktok": 24690,
+       "google": 45710
+      },
+      "truth": {
+       "meta": 18524,
+       "tiktok": 18479,
+       "google": 18522
+      }
+     }
+    }
+   ],
+   "aggregate": {
+    "engine": {
+     "count_error": {
+      "mean": 0.016521269337350177,
+      "sd": 0.0008711590030836291
+     },
+     "f1": {
+      "mean": 0.9952957782474116,
+      "sd": 0.0001644680615902459
+     },
+     "precision": {
+      "mean": 0.9994712759403045,
+      "sd": 0.00015750828255213883
+     },
+     "recall": {
+      "mean": 0.99115506692381,
+      "sd": 0.0003064296287133298
+     },
+     "bcubed_f1": {
+      "mean": 0.9966630072365802,
+      "sd": 0.0001202905446086964
+     },
+     "hard_negative_f1": {
+      "mean": 0.9936510944504416,
+      "sd": 0.0010563461473796902
+     },
+     "hard_negative_mixed": {
+      "mean": 9.0,
+      "sd": 2.6457513110645907
+     },
+     "ci_seed1": {
+      "f1": [
+       0.9944703990196828,
+       0.9958054529112154
+      ],
+      "count_error": [
+       0.015325879465503137,
+       0.019338842975206612
+      ]
+     }
+    },
+    "exact_event_id": {
+     "count_error": {
+      "mean": 1.3725548079757637,
+      "sd": 0.004280754101067903
+     },
+     "f1": {
+      "mean": 0.34711591229513883,
+      "sd": 0.0009888504599734752
+     },
+     "precision": {
+      "mean": 1.0,
+      "sd": 0.0
+     },
+     "recall": {
+      "mean": 0.2100064922471403,
+      "sd": 0.0007236506844981146
+     },
+     "bcubed_f1": {
+      "mean": 0.6759266522275057,
+      "sd": 0.0008640641713399533
+     },
+     "hard_negative_f1": {
+      "mean": 0.356591862408779,
+      "sd": 0.003965768402095053
+     },
+     "hard_negative_mixed": {
+      "mean": 0.0,
+      "sd": 0.0
+     },
+     "ci_seed1": {
+      "f1": [
+       0.34177369039419847,
+       0.35025839145050425
+      ],
+      "count_error": [
+       1.365120227857808,
+       1.3864849833147943
+      ]
+     }
+    },
+    "exact_order_id": {
+     "count_error": {
+      "mean": 1.7054981857783156,
+      "sd": 0.0034213147131240905
+     },
+     "f1": {
+      "mean": 0.1857582986851017,
+      "sd": 0.0008747795994751376
+     },
+     "precision": {
+      "mean": 1.0,
+      "sd": 0.0
+     },
+     "recall": {
+      "mean": 0.10238911861401791,
+      "sd": 0.0005316744865598721
+     },
+     "bcubed_f1": {
+      "mean": 0.6098050928989814,
+      "sd": 0.0007468019663984496
+     },
+     "hard_negative_f1": {
+      "mean": 0.1889514061485056,
+      "sd": 0.0044007619407429345
+     },
+     "hard_negative_mixed": {
+      "mean": 0.0,
+      "sd": 0.0
+     },
+     "ci_seed1": {
+      "f1": [
+       0.18047285464098076,
+       0.1895504937384665
+      ],
+      "count_error": [
+       1.6955906369080023,
+       1.7192779703923835
+      ]
+     }
+    },
+    "customer_amount_24h": {
+     "count_error": {
+      "mean": 1.5301178033002154,
+      "sd": 0.008557274932438963
+     },
+     "f1": {
+      "mean": 0.2886242582092278,
+      "sd": 0.0014814371829598868
+     },
+     "precision": {
+      "mean": 0.9688863816568499,
+      "sd": 0.009605718658516926
+     },
+     "recall": {
+      "mean": 0.16957403560611609,
+      "sd": 0.0013162178160493207
+     },
+     "bcubed_f1": {
+      "mean": 0.6508344833060793,
+      "sd": 0.0014389615623109718
+     },
+     "hard_negative_f1": {
+      "mean": 0.2828690427562707,
+      "sd": 0.004951605900698287
+     },
+     "hard_negative_mixed": {
+      "mean": 38.333333333333336,
+      "sd": 0.5773502691896257
+     },
+     "ci_seed1": {
+      "f1": [
+       0.2820502224609832,
+       0.29339722359241777
+      ],
+      "count_error": [
+       1.5195271268735486,
+       1.5445647990322757
+      ]
+     }
+    }
+   },
+   "coverage": {
+    "crm": {
+     "events": 14844,
+     "with_event_id": 14844,
+     "shared_with_server": 0,
+     "coverage": 0.0
+    },
+    "pixel": {
+     "events": 18348,
+     "with_event_id": 11898,
+     "shared_with_server": 11557,
+     "coverage": 0.6299
+    },
+    "server": {
+     "events": 21636,
+     "with_event_id": 21636,
+     "shared_with_server": 21636,
+     "coverage": 1.0
+    },
+    "bnpl": {
+     "events": 4831,
+     "with_event_id": 4831,
+     "shared_with_server": 0,
+     "coverage": 0.0
+    }
+   },
+   "model": {
+    "lambda": 0.5047067215897325,
+    "iterations": 23,
+    "fields": {
+     "event_id": {
+      "agree": {
+       "m": 0.9998785373940997,
+       "u": 4.6185754101042074e-05,
+       "weight": 14.4
+      },
+      "disagree": {
+       "m": 0.00012146260590031601,
+       "u": 0.9999538142458989,
+       "weight": -13.01
+      }
+     },
+     "order_id": {
+      "different": {
+       "m": 6.801702560570017e-05,
+       "u": 0.8190290534625685,
+       "weight": -13.56
+      },
+      "equal": {
+       "m": 0.9995283513243194,
+       "u": 4.040846133816262e-05,
+       "weight": 14.59
+      },
+      "near": {
+       "m": 0.00040363165007490124,
+       "u": 0.1809305380760934,
+       "weight": -8.81
+      }
+     },
+     "amount": {
+      "close": {
+       "m": 0.2401183653567616,
+       "u": 0.02539358709395406,
+       "weight": 3.24
+      },
+      "different": {
+       "m": 0.10557943567862779,
+       "u": 0.960505770993361,
+       "weight": -3.19
+      },
+      "exact": {
+       "m": 0.47507070022215586,
+       "u": 0.00781929474992431,
+       "weight": 5.92
+      },
+      "instalment": {
+       "m": 0.17923149874245467,
+       "u": 0.006281347162760664,
+       "weight": 4.83
+      }
+     },
+     "time": {
+      "offline:0-2d": {
+       "m": 0.04956179863029684,
+       "u": 0.06294331293030883,
+       "weight": -0.34
+      },
+      "offline:2-8d": {
+       "m": 0.19554488538822926,
+       "u": 0.13008551231263157,
+       "weight": 0.59
+      },
+      "offline:outside": {
+       "m": 1.118771450858752e-05,
+       "u": 0.18312763217331324,
+       "weight": -14.0
+      },
+      "offline:same_date": {
+       "m": 0.24042019206959922,
+       "u": 0.05345964076069374,
+       "weight": 2.17
+      },
+      "web:<=2m": {
+       "m": 0.11106262974631684,
+       "u": 0.024611263535712684,
+       "weight": 2.17
+      },
+      "web:<=30m": {
+       "m": 0.3432499152984257,
+       "u": 0.3104993402159365,
+       "weight": 0.14
+      },
+      "web:<=48h": {
+       "m": 1.964867156207109e-05,
+       "u": 0.03189010674855598,
+       "weight": -10.66
+      },
+      "web:<=6h": {
+       "m": 0.060118641831291786,
+       "u": 0.02827349772373814,
+       "weight": 1.09
+      },
+      "web:>48h": {
+       "m": 1.1100649769681237e-05,
+       "u": 0.1751096935991094,
+       "weight": -13.95
+      }
+     },
+     "email": {
+      "agree": {
+       "m": 0.9999511237783133,
+       "u": 0.8204477438484677,
+       "weight": 0.29
+      },
+      "disagree": {
+       "m": 4.8876221686778104e-05,
+       "u": 0.1795522561515323,
+       "weight": -11.84
+      }
+     },
+     "phone": {
+      "agree": {
+       "m": 0.99989840715213,
+       "u": 0.8386263849501399,
+       "weight": 0.25
+      },
+      "disagree": {
+       "m": 0.00010159284787007038,
+       "u": 0.16137361504986023,
+       "weight": -10.63
+      }
+     },
+     "fbp": {
+      "agree": {
+       "m": 0.9998330555101413,
+       "u": 0.21998480663263523,
+       "weight": 2.18
+      },
+      "disagree": {
+       "m": 0.0001669444898586887,
+       "u": 0.7800151933673648,
+       "weight": -12.19
+      }
+     },
+     "event_name": {
+      "different": {
+       "m": 2.7973188440061045e-05,
+       "u": 0.14278754153726952,
+       "weight": -12.32
+      },
+      "same": {
+       "m": 0.9999720268115599,
+       "u": 0.8572124584627304,
+       "weight": 0.22
+      }
+     }
+    }
+   },
+   "misses": {
+    "false_merges": [
+     {
+      "events": [
+       {
+        "uid": "e000339",
+        "source": "crm",
+        "event_name": "Purchase",
+        "event_id": "crm-100111",
+        "order_id": "#INV-536610",
+        "value": 22.0,
+        "currency": "GBP",
+        "ts": 1291248000,
+        "truth": "536610",
+        "faults": [
+         "reformatted_id",
+         "date_only",
+         "rounded"
+        ],
+        "em": false,
+        "ph": false,
+        "fbp": false
+       },
+       {
+        "uid": "e000414",
+        "source": "server",
+        "event_name": "Purchase",
+        "event_id": "sh_c6dafb83d7ce",
+        "order_id": "536610",
+        "value": 22.2,
+        "currency": "GBP",
+        "ts": 1291283332,
+        "truth": "536610",
+        "faults": [],
+        "em": true,
+        "ph": false,
+        "fbp": true
+       },
+       {
+        "uid": "e000550",
+        "source": "pixel",
+        "event_name": "Purchase",
+        "event_id": null,
+        "order_id": null,
+        "value": 22.2,
+        "currency": "GBP",
+        "ts": 1291298939,
+        "truth": "536753",
+        "faults": [
+         "no_event_id",
+         "no_order_id"
+        ],
+        "em": true,
+        "ph": false,
+        "fbp": true
+       }
+      ],
+      "pair_weight": 9.71,
+      "posterior": 0.9988,
+      "explain": [
+       {
+        "field": "event_id",
+        "level": "missing",
+        "weight": 0.0
+       },
+       {
+        "field": "order_id",
+        "level": "missing",
+        "weight": 0.0
+       },
+       {
+        "field": "amount",
+        "level": "exact",
+        "weight": 5.92
+       },
+       {
+        "field": "time",
+        "level": "web:<=6h",
+        "weight": 1.09
+       },
+       {
+        "field": "email",
+        "level": "agree",
+        "weight": 0.29
+       },
+       {
+        "field": "phone",
+        "level": "missing",
+        "weight": 0.0
+       },
+       {
+        "field": "fbp",
+        "level": "agree",
+        "weight": 2.18
+       },
+       {
+        "field": "event_name",
+        "level": "same",
+        "weight": 0.22
+       }
+      ],
+      "status": "merged"
+     },
+     {
+      "events": [
+       {
+        "uid": "e000370",
+        "source": "crm",
+        "event_name": "Purchase",
+        "event_id": "crm-100174",
+        "order_id": "inv-536789",
+        "value": 18.5,
+        "currency": "GBP",
+        "ts": 1291248000,
+        "truth": "536789",
+        "faults": [
+         "reformatted_id",
+         "date_only",
+         "ex_vat"
+        ],
+        "em": true,
+        "ph": false,
+        "fbp": false
+       },
+       {
+        "uid": "e000406",
+        "source": "pixel",
+        "event_name": "Purchase",
+        "event_id": null,
+        "order_id": null,
+        "value": 22.2,
+        "currency": "GBP",
+        "ts": 1291282948,
+        "truth": "536610",
+        "faults": [
+         "no_event_id",
+         "no_order_id"
+        ],
+        "em": false,
+        "ph": false,
+        "fbp": true
+       },
+       {
+        "uid": "e000597",
+        "source": "server",
+        "event_name": "Purchase",
+        "event_id": "sh_d0dedce1d307",
+        "order_id": "536789",
+        "value": 22.2,
+        "currency": "GBP",
+        "ts": 1291304034,
+        "truth": "536789",
+        "faults": [],
+        "em": true,
+        "ph": false,
+        "fbp": true
+       }
+      ],
+      "pair_weight": 9.42,
+      "posterior": 0.9986,
+      "explain": [
+       {
+        "field": "event_id",
+        "level": "missing",
+        "weight": 0.0
+       },
+       {
+        "field": "order_id",
+        "level": "missing",
+        "weight": 0.0
+       },
+       {
+        "field": "amount",
+        "level": "exact",
+        "weight": 5.92
+       },
+       {
+        "field": "time",
+        "level": "web:<=6h",
+        "weight": 1.09
+       },
+       {
+        "field": "email",
+        "level": "missing",
+        "weight": 0.0
+       },
+       {
+        "field": "phone",
+        "level": "missing",
+        "weight": 0.0
+       },
+       {
+        "field": "fbp",
+        "level": "agree",
+        "weight": 2.18
+       },
+       {
+        "field": "event_name",
+        "level": "same",
+        "weight": 0.22
+       }
+      ],
+      "status": "merged"
+     },
+     {
+      "events": [
+       {
+        "uid": "e012395",
+        "source": "crm",
+        "event_name": "Purchase",
+        "event_id": "crm-103055",
+        "order_id": "inv-546387",
+        "value": 477.33,
+        "currency": "GBP",
+        "ts": 1299801600,
+        "truth": "546387",
+        "faults": [
+         "reformatted_id",
+         "date_only",
+         "ex_vat"
+        ],
+        "em": true,
+        "ph": false,
+        "fbp": false
+       },
+       {
+        "uid": "e012488",
+        "source": "pixel",
+        "event_name": "Purchase",
+        "event_id": "sh_f8523ef2dc79",
+        "order_id": null,
+        "value": 572.8,
+        "currency": "GBP",
+        "ts": 1299850437,
+        "truth": "546387",
+        "faults": [
+         "no_order_id"
+        ],
+        "em": false,
+        "ph": false,
+        "fbp": true
+       },
+       {
+        "uid": "e012490",
+        "source": "server",
+        "event_name": "Purchase",
+        "event_id": "sh_f8523ef2dc79",
+        "order_id": "546387",
+        "value": 572.8,
+        "currency": "GBP",
+        "ts": 1299851032,
+        "truth": "546387",
+        "faults": [],
+        "em": true,
+        "ph": true,
+        "fbp": true
+       },
+       {
+        "uid": "e012527",
+        "source": "bnpl",
+        "event_name": "Purchase",
+        "event_id": "pay_9d7393c28627dbbe",
+        "order_id": null,
+        "value": 190.93,
+        "currency": "GBP",
+        "ts": 1299860249,
+        "truth": "546403",
+        "faults": [
+         "instalment_1_of_3",
+         "no_order_id"
+        ],
+        "em": true,
+        "ph": true,
+        "fbp": false
+       }
+      ],
+      "pair_weight": 6.68,
+      "posterior": 0.9905,
+      "explain": [
+       {
+        "field": "event_id",
+        "level": "missing",
+        "weight": 0.0
+       },
+       {
+        "field": "order_id",
+        "level": "missing",
+        "weight": 0.0
+       },
+       {
+        "field": "amount",
+        "level": "instalment",
+        "weight": 4.83
+       },
+       {
+        "field": "time",
+        "level": "web:<=6h",
+        "weight": 1.09
+       },
+       {
+        "field": "email",
+        "level": "agree",
+        "weight": 0.29
+       },
+       {
+        "field": "phone",
+        "level": "agree",
+        "weight": 0.25
+       },
+       {
+        "field": "fbp",
+        "level": "missing",
+        "weight": 0.0
+       },
+       {
+        "field": "event_name",
+        "level": "same",
+        "weight": 0.22
+       }
+      ],
+      "status": "merged"
+     },
+     {
+      "events": [
+       {
+        "uid": "e012436",
+        "source": "pixel",
+        "event_name": "Purchase",
+        "event_id": null,
+        "order_id": null,
+        "value": 1940.0,
+        "currency": "EUR",
+        "ts": 1299838969,
+        "truth": "546329",
+        "faults": [
+         "no_event_id",
+         "display_currency",
+         "rounded",
+         "no_order_id"
+        ],
+        "em": false,
+        "ph": false,
+        "fbp": true
+       },
+       {
+        "uid": "e012437",
+        "source": "bnpl",
+        "event_name": "Purchase",
+        "event_id": "pay_483b42a93931b3a8",
+        "order_id": null,
+        "value": 421.79,
+        "currency": "GBP",
+        "ts": 1299839034,
+        "truth": "546328",
+        "faults": [
+         "instalment_1_of_4",
+         "no_order_id"
+        ],
+        "em": true,
+        "ph": true,
+        "fbp": false
+       },
+       {
+        "uid": "e012439",
+        "source": "server",
+        "event_name": "Purchase",
+        "event_id": "sh_f62e6b8b0c98",
+        "order_id": "546328",
+        "value": 1687.17,
+        "currency": "GBP",
+        "ts": 1299839240,
+        "truth": "546328",
+        "faults": [],
+        "em": true,
+        "ph": true,
+        "fbp": false
+       }
+      ],
+      "pair_weight": 3.61,
+      "posterior": 0.9255,
+      "explain": [
+       {
+        "field": "event_id",
+        "level": "missing",
+        "weight": 0.0
+       },
+       {
+        "field": "order_id",
+        "level": "missing",
+        "weight": 0.0
+       },
+       {
+        "field": "amount",
+        "level": "close",
+        "weight": 3.24
+       },
+       {
+        "field": "time",
+        "level": "web:<=30m",
+        "weight": 0.14
+       },
+       {
+        "field": "email",
+        "level": "missing",
+        "weight": 0.0
+       },
+       {
+        "field": "phone",
+        "level": "missing",
+        "weight": 0.0
+       },
+       {
+        "field": "fbp",
+        "level": "missing",
+        "weight": 0.0
+       },
+       {
+        "field": "event_name",
+        "level": "same",
+        "weight": 0.22
+       }
+      ],
+      "status": "merged"
+     },
+     {
+      "events": [
+       {
+        "uid": "e014567",
+        "source": "bnpl",
+        "event_name": "Purchase",
+        "event_id": "pay_44e0654cb8c2b04a",
+        "order_id": null,
+        "value": 284.07,
+        "currency": "GBP",
+        "ts": 1301308329,
+        "truth": "547892",
+        "faults": [
+         "instalment_1_of_4",
+         "no_order_id"
+        ],
+        "em": true,
+        "ph": true,
+        "fbp": false
+       },
+       {
+        "uid": "e015714",
+        "source": "crm",
+        "event_name": "Purchase",
+        "event_id": "crm-103856",
+        "order_id": "0548913",
+        "value": 1136.3,
+        "currency": "GBP",
+        "ts": 1301961600,
+        "truth": "548913",
+        "faults": [
+         "reformatted_id",
+         "date_only"
+        ],
+        "em": true,
+        "ph": true,
+        "fbp": false
+       },
+       {
+        "uid": "e015747",
+        "source": "pixel",
+        "event_name": "Purchase",
+        "event_id": "sh_34f18a4147f2",
+        "order_id": "548913",
+        "value": 1306.74,
+        "currency": "EUR",
+        "ts": 1301996747,
+        "truth": "548913",
+        "faults": [
+         "display_currency"
+        ],
+        "em": false,
+        "ph": false,
+        "fbp": true
+       },
+       {
+        "uid": "e015748",
+        "source": "server",
+        "event_name": "Purchase",
+        "event_id": "sh_34f18a4147f2",
+        "order_id": "548913",
+        "value": 1136.3,
+        "currency": "GBP",
+        "ts": 1301996801,
+        "truth": "548913",
+        "faults": [],
+        "em": true,
+        "ph": false,
+        "fbp": false
+       }
+      ],
+      "pair_weight": 6.18,
+      "posterior": 0.9867,
+      "explain": [
+       {
+        "field": "event_id",
+        "level": "missing",
+        "weight": 0.0
+       },
+       {
+        "field": "order_id",
+        "level": "missing",
+        "weight": 0.0
+       },
+       {
+        "field": "amount",
+        "level": "instalment",
+        "weight": 4.83
+       },
+       {
+        "field": "time",
+        "level": "offline:2-8d",
+        "weight": 0.59
+       },
+       {
+        "field": "email",
+        "level": "agree",
+        "weight": 0.29
+       },
+       {
+        "field": "phone",
+        "level": "agree",
+        "weight": 0.25
+       },
+       {
+        "field": "fbp",
+        "level": "missing",
+        "weight": 0.0
+       },
+       {
+        "field": "event_name",
+        "level": "same",
+        "weight": 0.22
+       }
+      ],
+      "status": "merged"
+     },
+     {
+      "events": [
+       {
+        "uid": "e015252",
+        "source": "crm",
+        "event_name": "Purchase",
+        "event_id": "crm-103761",
+        "order_id": "INV548629",
+        "value": 355.2,
+        "currency": "GBP",
+        "ts": 1301616000,
+        "truth": "548629",
+        "faults": [
+         "reformatted_id",
+         "date_only"
+        ],
+        "em": true,
+        "ph": false,
+        "fbp": false
+       },
+       {
+        "uid": "e015348",
+        "source": "pixel",
+        "event_name": "Purchase",
+        "event_id": "sh_37da9735c701",
+        "order_id": null,
+        "value": 355.2,
+        "currency": "GBP",
+        "ts": 1301660543,
+        "truth": "548629",
+        "faults": [
+         "no_order_id"
+        ],
+        "em": false,
+        "ph": false,
+        "fbp": true
+       },
+       {
+        "uid": "e015350",
+        "source": "server",
+        "event_name": "Purchase",
+        "event_id": "sh_37da9735c701",
+        "order_id": "548629",
+        "value": 355.2,
+        "currency": "GBP",
+        "ts": 1301660682,
+        "truth": "548629",
+        "faults": [],
+        "em": true,
+        "ph": false,
+        "fbp": false
+       },
+       {
+        "uid": "e015376",
+        "source": "bnpl",
+        "event_name": "Purchase",
+        "event_id": "pay_cc265603ae15b959",
+        "order_id": null,
+        "value": 88.8,
+        "currency": "GBP",
+        "ts": 1301663272,
+        "truth": "548630",
+        "faults": [
+         "instalment_1_of_4",
+         "no_order_id"
+        ],
+        "em": true,
+        "ph": true,
+        "fbp": false
+       }
+      ],
+      "pair_weight": 7.51,
+      "posterior": 0.9946,
+      "explain": [
+       {
+        "field": "event_id",
+        "level": "missing",
+        "weight": 0.0
+       },
+       {
+        "field": "order_id",
+        "level": "missing",
+        "weight": 0.0
+       },
+       {
+        "field": "amount",
+        "level": "instalment",
+        "weight": 4.83
+       },
+       {
+        "field": "time",
+        "level": "offline:same_date",
+        "weight": 2.17
+       },
+       {
+        "field": "email",
+        "level": "agree",
+        "weight": 0.29
+       },
+       {
+        "field": "phone",
+        "level": "missing",
+        "weight": 0.0
+       },
+       {
+        "field": "fbp",
+        "level": "missing",
+        "weight": 0.0
+       },
+       {
+        "field": "event_name",
+        "level": "same",
+        "weight": 0.22
+       }
+      ],
+      "status": "merged"
+     },
+     {
+      "events": [
+       {
+        "uid": "e022761",
+        "source": "pixel",
+        "event_name": "Purchase",
+        "event_id": "sh_b28a55b77383",
+        "order_id": null,
+        "value": 1428.28,
+        "currency": "EUR",
+        "ts": 1306149947,
+        "truth": "554155",
+        "faults": [
+         "display_currency",
+         "no_order_id"
+        ],
+        "em": false,
+        "ph": false,
+        "fbp": true
+       },
+       {
+        "uid": "e022765",
+        "source": "server",
+        "event_name": "Purchase",
+        "event_id": "sh_b28a55b77383",
+        "order_id": "554155",
+        "value": 1241.98,
+        "currency": "GBP",
+        "ts": 1306150253,
+        "truth": "554155",
+        "faults": [],
+        "em": true,
+        "ph": false,
+        "fbp": false
+       },
+       {
+        "uid": "e022862",
+        "source": "bnpl",
+        "event_name": "Purchase",
+        "event_id": "pay_c168f73863e2a25d",
+        "order_id": null,
+        "value": 413.99,
+        "currency": "GBP",
+        "ts": 1306164310,
+        "truth": "554301",
+        "faults": [
+         "instalment_1_of_3",
+         "no_order_id"
+        ],
+        "em": true,
+        "ph": false,
+        "fbp": false
+       }
+      ],
+      "pair_weight": 6.43,
+      "posterior": 0.9888,
+      "explain": [
+       {
+        "field": "event_id",
+        "level": "missing",
+        "weight": 0.0
+       },
+       {
+        "field": "order_id",
+        "level": "missing",
+        "weight": 0.0
+       },
+       {
+        "field": "amount",
+        "level": "instalment",
+        "weight": 4.83
+       },
+       {
+        "field": "time",
+        "level": "web:<=6h",
+        "weight": 1.09
+       },
+       {
+        "field": "email",
+        "level": "agree",
+        "weight": 0.29
+       },
+       {
+        "field": "phone",
+        "level": "missing",
+        "weight": 0.0
+       },
+       {
+        "field": "fbp",
+        "level": "missing",
+        "weight": 0.0
+       },
+       {
+        "field": "event_name",
+        "level": "same",
+        "weight": 0.22
+       }
+      ],
+      "status": "merged"
+     },
+     {
+      "events": [
+       {
+        "uid": "e036288",
+        "source": "pixel",
+        "event_name": "Purchase",
+        "event_id": "sh_e96b27cae6ac",
+        "order_id": "564540",
+        "value": 38.41,
+        "currency": "GBP",
+        "ts": 1314286478,
+        "truth": "564540",
+        "faults": [],
+        "em": false,
+        "ph": false,
+        "fbp": true
+       },
+       {
+        "uid": "e036289",
+        "source": "pixel",
+        "event_name": "Purchase",
+        "event_id": "sh_e96b27cae6ac",
+        "order_id": "564540",
+        "value": 38.41,
+        "currency": "GBP",
+        "ts": 1314286574,
+        "truth": "564540",
+        "faults": [
+         "reload"
+        ],
+        "em": false,
+        "ph": false,
+        "fbp": true
+       },
+       {
+        "uid": "e036292",
+        "source": "server",
+        "event_name": "Purchase",
+        "event_id": "sh_e96b27cae6ac",
+        "order_id": "564540",
+        "value": 38.41,
+        "currency": "GBP",
+        "ts": 1314286805,
+        "truth": "564540",
+        "faults": [],
+        "em": true,
+        "ph": true,
+        "fbp": false
+       },
+       {
+        "uid": "e036317",
+        "source": "bnpl",
+        "event_name": "Purchase",
+        "event_id": "pay_8750760db0ddf1d4",
+        "order_id": null,
+        "value": 12.82,
+        "currency": "GBP",
+        "ts": 1314303288,
+        "truth": "564555",
+        "faults": [
+         "instalment_1_of_4",
+         "no_order_id"
+        ],
+        "em": true,
+        "ph": true,
+        "fbp": false
+       },
+       {
+        "uid": "e036465",
+        "source": "crm",
+        "event_name": "Purchase",
+        "event_id": "crm-108982",
+        "order_id": "#564540",
+        "value": 38.41,
+        "currency": "GBP",
+        "ts": 1314425737,
+        "truth": "564540",
+        "faults": [
+         "reformatted_id",
+         "upload_time"
+        ],
+        "em": false,
+        "ph": false,
+        "fbp": false
+       }
+      ],
+      "pair_weight": 6.68,
+      "posterior": 0.9905,
+      "explain": [
+       {
+        "field": "event_id",
+        "level": "missing",
+        "weight": 0.0
+       },
+       {
+        "field": "order_id",
+        "level": "missing",
+        "weight": 0.0
+       },
+       {
+        "field": "amount",
+        "level": "instalment",
+        "weight": 4.83
+       },
+       {
+        "field": "time",
+        "level": "web:<=6h",
+        "weight": 1.09
+       },
+       {
+        "field": "email",
+        "level": "agree",
+        "weight": 0.29
+       },
+       {
+        "field": "phone",
+        "level": "agree",
+        "weight": 0.25
+       },
+       {
+        "field": "fbp",
+        "level": "missing",
+        "weight": 0.0
+       },
+       {
+        "field": "event_name",
+        "level": "same",
+        "weight": 0.22
+       }
+      ],
+      "status": "merged"
+     },
+     {
+      "events": [
+       {
+        "uid": "e055199",
+        "source": "pixel",
+        "event_name": "Purchase",
+        "event_id": "sh_4ea5533a540f",
+        "order_id": null,
+        "value": 264.6,
+        "currency": "GBP",
+        "ts": 1322126660,
+        "truth": "578346",
+        "faults": [
+         "no_order_id"
+        ],
+        "em": false,
+        "ph": false,
+        "fbp": true
+       },
+       {
+        "uid": "e055203",
+        "source": "server",
+        "event_name": "Purchase",
+        "event_id": "sh_4ea5533a540f",
+        "order_id": "578346",
+        "value": 264.6,
+        "currency": "GBP",
+        "ts": 1322127209,
+        "truth": "578346",
+        "faults": [],
+        "em": true,
+        "ph": true,
+        "fbp": false
+       },
+       {
+        "uid": "e055206",
+        "source": "bnpl",
+        "event_name": "Purchase",
+        "event_id": "pay_8ce4b3fb702b3a20",
+        "order_id": null,
+        "value": 88.2,
+        "currency": "GBP",
+        "ts": 1322127562,
+        "truth": "578345",
+        "faults": [
+         "instalment_1_of_3",
+         "no_order_id"
+        ],
+        "em": false,
+        "ph": false,
+        "fbp": false
+       },
+       {
+        "uid": "e056296",
+        "source": "crm",
+        "event_name": "Purchase",
+        "event_id": "crm-113753",
+        "order_id": "inv-578346",
+        "value": 265.0,
+        "currency": "GBP",
+        "ts": 1322522124,
+        "truth": "578346",
+        "faults": [
+         "reformatted_id",
+         "upload_time",
+         "rounded"
+        ],
+        "em": true,
+        "ph": true,
+        "fbp": false
+       }
+      ],
+      "pair_weight": 5.2,
+      "posterior": 0.974,
+      "explain": [
+       {
+        "field": "event_id",
+        "level": "missing",
+        "weight": 0.0
+       },
+       {
+        "field": "order_id",
+        "level": "missing",
+        "weight": 0.0
+       },
+       {
+        "field": "amount",
+        "level": "instalment",
+        "weight": 4.83
+       },
+       {
+        "field": "time",
+        "level": "web:<=30m",
+        "weight": 0.14
+       },
+       {
+        "field": "email",
+        "level": "missing",
+        "weight": 0.0
+       },
+       {
+        "field": "phone",
+        "level": "missing",
+        "weight": 0.0
+       },
+       {
+        "field": "fbp",
+        "level": "missing",
+        "weight": 0.0
+       },
+       {
+        "field": "event_name",
+        "level": "same",
+        "weight": 0.22
+       }
+      ],
+      "status": "merged"
+     },
+     {
+      "events": [
+       {
+        "uid": "e055994",
+        "source": "crm",
+        "event_name": "Purchase",
+        "event_id": "crm-114013",
+        "order_id": "inv-579193",
+        "value": 491.12,
+        "currency": "GBP",
+        "ts": 1322438400,
+        "truth": "579193",
+        "faults": [
+         "reformatted_id",
+         "date_only"
+        ],
+        "em": false,
+        "ph": true,
+        "fbp": false
+       },
+       {
+        "uid": "e056247",
+        "source": "pixel",
+        "event_name": "Purchase",
+        "event_id": null,
+        "order_id": null,
+        "value": 564.79,
+        "currency": "EUR",
+        "ts": 1322494512,
+        "truth": "579190",
+        "faults": [
+         "no_event_id",
+         "display_currency",
+         "no_order_id"
+        ],
+        "em": false,
+        "ph": true,
+        "fbp": true
+       },
+       {
+        "uid": "e056258",
+        "source": "server",
+        "event_name": "Purchase",
+        "event_id": "sh_400bf77dfce4",
+        "order_id": "579193",
+        "value": 491.12,
+        "currency": "GBP",
+        "ts": 1322495471,
+        "truth": "579193",
+        "faults": [],
+        "em": true,
+        "ph": false,
+        "fbp": true
+       }
+      ],
+      "pair_weight": 8.57,
+      "posterior": 0.9974,
+      "explain": [
+       {
+        "field": "event_id",
+        "level": "missing",
+        "weight": 0.0
+       },
+       {
+        "field": "order_id",
+        "level": "missing",
+        "weight": 0.0
+       },
+       {
+        "field": "amount",
+        "level": "exact",
+        "weight": 5.92
+       },
+       {
+        "field": "time",
+        "level": "offline:same_date",
+        "weight": 2.17
+       },
+       {
+        "field": "email",
+        "level": "missing",
+        "weight": 0.0
+       },
+       {
+        "field": "phone",
+        "level": "agree",
+        "weight": 0.25
+       },
+       {
+        "field": "fbp",
+        "level": "missing",
+        "weight": 0.0
+       },
+       {
+        "field": "event_name",
+        "level": "same",
+        "weight": 0.22
+       }
+      ],
+      "status": "merged"
+     },
+     {
+      "events": [
+       {
+        "uid": "e056255",
+        "source": "server",
+        "event_name": "Purchase",
+        "event_id": "sh_c3421d17fa8e",
+        "order_id": "579190",
+        "value": 491.12,
+        "currency": "GBP",
+        "ts": 1322495049,
+        "truth": "579190",
+        "faults": [],
+        "em": true,
+        "ph": false,
+        "fbp": false
+       },
+       {
+        "uid": "e056257",
+        "source": "pixel",
+        "event_name": "Purchase",
+        "event_id": null,
+        "order_id": null,
+        "value": 565.0,
+        "currency": "EUR",
+        "ts": 1322495230,
+        "truth": "579193",
+        "faults": [
+         "no_event_id",
+         "display_currency",
+         "rounded",
+         "no_order_id"
+        ],
+        "em": false,
+        "ph": false,
+        "fbp": true
+       },
+       {
+        "uid": "e057030",
+        "source": "crm",
+        "event_name": "Purchase",
+        "event_id": "crm-114011",
+        "order_id": "579190.0",
+        "value": 491.12,
+        "currency": "GBP",
+        "ts": 1322721076,
+        "truth": "579190",
+        "faults": [
+         "reformatted_id",
+         "upload_time"
+        ],
+        "em": true,
+        "ph": false,
+        "fbp": false
+       }
+      ],
+      "pair_weight": 4.05,
+      "posterior": 0.9441,
+      "explain": [
+       {
+        "field": "event_id",
+        "level": "missing",
+        "weight": 0.0
+       },
+       {
+        "field": "order_id",
+        "level": "missing",
+        "weight": 0.0
+       },
+       {
+        "field": "amount",
+        "level": "close",
+        "weight": 3.24
+       },
+       {
+        "field": "time",
+        "level": "offline:2-8d",
+        "weight": 0.59
+       },
+       {
+        "field": "email",
+        "level": "missing",
+        "weight": 0.0
+       },
+       {
+        "field": "phone",
+        "level": "missing",
+        "weight": 0.0
+       },
+       {
+        "field": "fbp",
+        "level": "missing",
+        "weight": 0.0
+       },
+       {
+        "field": "event_name",
+        "level": "same",
+        "weight": 0.22
+       }
+      ],
+      "status": "merged"
+     }
+    ],
+    "missed_merges": [
+     {
+      "events": [
+       {
+        "uid": "e000028",
+        "source": "crm",
+        "event_name": "Purchase",
+        "event_id": "crm-100062",
+        "order_id": "inv-536535",
+        "value": 195.0,
+        "currency": "GBP",
+        "ts": 1291161600,
+        "truth": "536535",
+        "faults": [
+         "reformatted_id",
+         "date_only",
+         "rounded"
+        ],
+        "em": true,
+        "ph": false,
+        "fbp": false
+       },
+       {
+        "uid": "e000219",
+        "source": "pixel",
+        "event_name": "Purchase",
+        "event_id": "sh_9e2dcf76a07e",
+        "order_id": null,
+        "value": 194.85,
+        "currency": "GBP",
+        "ts": 1291210681,
+        "truth": "536535",
+        "faults": [
+         "no_order_id"
+        ],
+        "em": false,
+        "ph": false,
+        "fbp": true
+       }
+      ],
+      "pair_weight": 5.63,
+      "posterior": 0.9806,
+      "explain": [
+       {
+        "field": "event_id",
+        "level": "missing",
+        "weight": 0.0
+       },
+       {
+        "field": "order_id",
+        "level": "missing",
+        "weight": 0.0
+       },
+       {
+        "field": "amount",
+        "level": "close",
+        "weight": 3.24
+       },
+       {
+        "field": "time",
+        "level": "offline:same_date",
+        "weight": 2.17
+       },
+       {
+        "field": "email",
+        "level": "missing",
+        "weight": 0.0
+       },
+       {
+        "field": "phone",
+        "level": "missing",
+        "weight": 0.0
+       },
+       {
+        "field": "fbp",
+        "level": "missing",
+        "weight": 0.0
+       },
+       {
+        "field": "event_name",
+        "level": "same",
+        "weight": 0.22
+       }
+      ],
+      "status": "never compared"
+     },
+     {
+      "events": [
+       {
+        "uid": "e000031",
+        "source": "crm",
+        "event_name": "Purchase",
+        "event_id": "crm-100069",
+        "order_id": "536542.0",
+        "value": 787.0,
+        "currency": "GBP",
+        "ts": 1291161600,
+        "truth": "536542",
+        "faults": [
+         "reformatted_id",
+         "date_only",
+         "rounded"
+        ],
+        "em": true,
+        "ph": true,
+        "fbp": false
+       },
+       {
+        "uid": "e000235",
+        "source": "pixel",
+        "event_name": "Purchase",
+        "event_id": "sh_390dafa45ef3",
+        "order_id": null,
+        "value": 787.0,
+        "currency": "GBP",
+        "ts": 1291212729,
+        "truth": "536542",
+        "faults": [
+         "rounded",
+         "no_order_id"
+        ],
+        "em": false,
+        "ph": false,
+        "fbp": true
+       },
+       {
+        "uid": "e000236",
+        "source": "server",
+        "event_name": "Purchase",
+        "event_id": "sh_390dafa45ef3",
+        "order_id": "536542",
+        "value": 787.4,
+        "currency": "GBP",
+        "ts": 1291213038,
+        "truth": "536542",
+        "faults": [],
+        "em": true,
+        "ph": false,
+        "fbp": false
+       },
+       {
+        "uid": "e000248",
+        "source": "bnpl",
+        "event_name": "Purchase",
+        "event_id": "pay_d86f2a2e425928f8",
+        "order_id": null,
+        "value": 196.85,
+        "currency": "GBP",
+        "ts": 1291215689,
+        "truth": "536542",
+        "faults": [
+         "instalment_1_of_4",
+         "no_order_id"
+        ],
+        "em": false,
+        "ph": false,
+        "fbp": false
+       }
+      ],
+      "pair_weight": 6.15,
+      "posterior": 0.9863,
+      "explain": [
+       {
+        "field": "event_id",
+        "level": "missing",
+        "weight": 0.0
+       },
+       {
+        "field": "order_id",
+        "level": "missing",
+        "weight": 0.0
+       },
+       {
+        "field": "amount",
+        "level": "instalment",
+        "weight": 4.83
+       },
+       {
+        "field": "time",
+        "level": "web:<=6h",
+        "weight": 1.09
+       },
+       {
+        "field": "email",
+        "level": "missing",
+        "weight": 0.0
+       },
+       {
+        "field": "phone",
+        "level": "missing",
+        "weight": 0.0
+       },
+       {
+        "field": "fbp",
+        "level": "missing",
+        "weight": 0.0
+       },
+       {
+        "field": "event_name",
+        "level": "same",
+        "weight": 0.22
+       }
+      ],
+      "status": "never compared"
+     },
+     {
+      "events": [
+       {
+        "uid": "e000339",
+        "source": "crm",
+        "event_name": "Purchase",
+        "event_id": "crm-100111",
+        "order_id": "#INV-536610",
+        "value": 22.0,
+        "currency": "GBP",
+        "ts": 1291248000,
+        "truth": "536610",
+        "faults": [
+         "reformatted_id",
+         "date_only",
+         "rounded"
+        ],
+        "em": false,
+        "ph": false,
+        "fbp": false
+       },
+       {
+        "uid": "e000406",
+        "source": "pixel",
+        "event_name": "Purchase",
+        "event_id": null,
+        "order_id": null,
+        "value": 22.2,
+        "currency": "GBP",
+        "ts": 1291282948,
+        "truth": "536610",
+        "faults": [
+         "no_event_id",
+         "no_order_id"
+        ],
+        "em": false,
+        "ph": false,
+        "fbp": true
+       },
+       {
+        "uid": "e000414",
+        "source": "server",
+        "event_name": "Purchase",
+        "event_id": "sh_c6dafb83d7ce",
+        "order_id": "536610",
+        "value": 22.2,
+        "currency": "GBP",
+        "ts": 1291283332,
+        "truth": "536610",
+        "faults": [],
+        "em": true,
+        "ph": false,
+        "fbp": true
+       }
+      ],
+      "pair_weight": 8.48,
+      "posterior": 0.9973,
+      "explain": [
+       {
+        "field": "event_id",
+        "level": "missing",
+        "weight": 0.0
+       },
+       {
+        "field": "order_id",
+        "level": "missing",
+        "weight": 0.0
+       },
+       {
+        "field": "amount",
+        "level": "exact",
+        "weight": 5.92
+       },
+       {
+        "field": "time",
+        "level": "web:<=30m",
+        "weight": 0.14
+       },
+       {
+        "field": "email",
+        "level": "missing",
+        "weight": 0.0
+       },
+       {
+        "field": "phone",
+        "level": "missing",
+        "weight": 0.0
+       },
+       {
+        "field": "fbp",
+        "level": "agree",
+        "weight": 2.18
+       },
+       {
+        "field": "event_name",
+        "level": "same",
+        "weight": 0.22
+       }
+      ],
+      "status": "refused: same source already in cluster"
+     },
+     {
+      "events": [
+       {
+        "uid": "e000370",
+        "source": "crm",
+        "event_name": "Purchase",
+        "event_id": "crm-100174",
+        "order_id": "inv-536789",
+        "value": 18.5,
+        "currency": "GBP",
+        "ts": 1291248000,
+        "truth": "536789",
+        "faults": [
+         "reformatted_id",
+         "date_only",
+         "ex_vat"
+        ],
+        "em": true,
+        "ph": false,
+        "fbp": false
+       },
+       {
+        "uid": "e000589",
+        "source": "pixel",
+        "event_name": "Purchase",
+        "event_id": null,
+        "order_id": null,
+        "value": 22.0,
+        "currency": "GBP",
+        "ts": 1291303560,
+        "truth": "536789",
+        "faults": [
+         "no_event_id",
+         "rounded",
+         "no_order_id"
+        ],
+        "em": false,
+        "ph": false,
+        "fbp": true
+       },
+       {
+        "uid": "e000597",
+        "source": "server",
+        "event_name": "Purchase",
+        "event_id": "sh_d0dedce1d307",
+        "order_id": "536789",
+        "value": 22.2,
+        "currency": "GBP",
+        "ts": 1291304034,
+        "truth": "536789",
+        "faults": [],
+        "em": true,
+        "ph": false,
+        "fbp": true
+       }
+      ],
+      "pair_weight": 5.79,
+      "posterior": 0.9826,
+      "explain": [
+       {
+        "field": "event_id",
+        "level": "missing",
+        "weight": 0.0
+       },
+       {
+        "field": "order_id",
+        "level": "missing",
+        "weight": 0.0
+       },
+       {
+        "field": "amount",
+        "level": "close",
+        "weight": 3.24
+       },
+       {
+        "field": "time",
+        "level": "web:<=30m",
+        "weight": 0.14
+       },
+       {
+        "field": "email",
+        "level": "missing",
+        "weight": 0.0
+       },
+       {
+        "field": "phone",
+        "level": "missing",
+        "weight": 0.0
+       },
+       {
+        "field": "fbp",
+        "level": "agree",
+        "weight": 2.18
+       },
+       {
+        "field": "event_name",
+        "level": "same",
+        "weight": 0.22
+       }
+      ],
+      "status": "refused: same source already in cluster"
+     },
+     {
+      "events": [
+       {
+        "uid": "e000479",
+        "source": "pixel",
+        "event_name": "Purchase",
+        "event_id": "sh_eb0a99a67cb1",
+        "order_id": null,
+        "value": 362.5,
+        "currency": "GBP",
+        "ts": 1291291828,
+        "truth": "536667",
+        "faults": [
+         "no_order_id"
+        ],
+        "em": false,
+        "ph": false,
+        "fbp": true
+       },
+       {
+        "uid": "e001841",
+        "source": "crm",
+        "event_name": "Purchase",
+        "event_id": "crm-100133",
+        "order_id": "536667.0",
+        "value": 362.0,
+        "currency": "GBP",
+        "ts": 1291806247,
+        "truth": "536667",
+        "faults": [
+         "reformatted_id",
+         "upload_time",
+         "rounded"
+        ],
+        "em": true,
+        "ph": true,
+        "fbp": false
+       }
+      ],
+      "pair_weight": 4.05,
+      "posterior": 0.9441,
+      "explain": [
+       {
+        "field": "event_id",
+        "level": "missing",
+        "weight": 0.0
+       },
+       {
+        "field": "order_id",
+        "level": "missing",
+        "weight": 0.0
+       },
+       {
+        "field": "amount",
+        "level": "close",
+        "weight": 3.24
+       },
+       {
+        "field": "time",
+        "level": "offline:2-8d",
+        "weight": 0.59
+       },
+       {
+        "field": "email",
+        "level": "missing",
+        "weight": 0.0
+       },
+       {
+        "field": "phone",
+        "level": "missing",
+        "weight": 0.0
+       },
+       {
+        "field": "fbp",
+        "level": "missing",
+        "weight": 0.0
+       },
+       {
+        "field": "event_name",
+        "level": "same",
+        "weight": 0.22
+       }
+      ],
+      "status": "never compared"
+     },
+     {
+      "events": [
+       {
+        "uid": "e000549",
+        "source": "server",
+        "event_name": "Purchase",
+        "event_id": "sh_e3371c5c108c",
+        "order_id": "536753",
+        "value": 22.2,
+        "currency": "GBP",
+        "ts": 1291298869,
+        "truth": "536753",
+        "faults": [],
+        "em": false,
+        "ph": true,
+        "fbp": false
+       },
+       {
+        "uid": "e000550",
+        "source": "pixel",
+        "event_name": "Purchase",
+        "event_id": null,
+        "order_id": null,
+        "value": 22.2,
+        "currency": "GBP",
+        "ts": 1291298939,
+        "truth": "536753",
+        "faults": [
+         "no_event_id",
+         "no_order_id"
+        ],
+        "em": true,
+        "ph": false,
+        "fbp": true
+       }
+      ],
+      "pair_weight": 8.32,
+      "posterior": 0.9969,
+      "explain": [
+       {
+        "field": "event_id",
+        "level": "missing",
+        "weight": 0.0
+       },
+       {
+        "field": "order_id",
+        "level": "missing",
+        "weight": 0.0
+       },
+       {
+        "field": "amount",
+        "level": "exact",
+        "weight": 5.92
+       },
+       {
+        "field": "time",
+        "level": "web:<=2m",
+        "weight": 2.17
+       },
+       {
+        "field": "email",
+        "level": "missing",
+        "weight": 0.0
+       },
+       {
+        "field": "phone",
+        "level": "missing",
+        "weight": 0.0
+       },
+       {
+        "field": "fbp",
+        "level": "missing",
+        "weight": 0.0
+       },
+       {
+        "field": "event_name",
+        "level": "same",
+        "weight": 0.22
+       }
+      ],
+      "status": "refused: same source already in cluster"
+     },
+     {
+      "events": [
+       {
+        "uid": "e000587",
+        "source": "pixel",
+        "event_name": "Purchase",
+        "event_id": "sh_573913b0372d",
+        "order_id": null,
+        "value": 75.0,
+        "currency": "GBP",
+        "ts": 1291303521,
+        "truth": "536788",
+        "faults": [
+         "rounded",
+         "no_order_id"
+        ],
+        "em": false,
+        "ph": false,
+        "fbp": true
+       },
+       {
+        "uid": "e001577",
+        "source": "crm",
+        "event_name": "Purchase",
+        "event_id": "crm-100173",
+        "order_id": "Order 536788",
+        "value": 75.0,
+        "currency": "GBP",
+        "ts": 1291723284,
+        "truth": "536788",
+        "faults": [
+         "reformatted_id",
+         "upload_time",
+         "rounded"
+        ],
+        "em": false,
+        "ph": true,
+        "fbp": false
+       }
+      ],
+      "pair_weight": 6.74,
+      "posterior": 0.9909,
+      "explain": [
+       {
+        "field": "event_id",
+        "level": "missing",
+        "weight": 0.0
+       },
+       {
+        "field": "order_id",
+        "level": "missing",
+        "weight": 0.0
+       },
+       {
+        "field": "amount",
+        "level": "exact",
+        "weight": 5.92
+       },
+       {
+        "field": "time",
+        "level": "offline:2-8d",
+        "weight": 0.59
+       },
+       {
+        "field": "email",
+        "level": "missing",
+        "weight": 0.0
+       },
+       {
+        "field": "phone",
+        "level": "missing",
+        "weight": 0.0
+       },
+       {
+        "field": "fbp",
+        "level": "missing",
+        "weight": 0.0
+       },
+       {
+        "field": "event_name",
+        "level": "same",
+        "weight": 0.22
+       }
+      ],
+      "status": "never compared"
+     },
+     {
+      "events": [
+       {
+        "uid": "e000640",
+        "source": "pixel",
+        "event_name": "Purchase",
+        "event_id": "sh_780e691197df",
+        "order_id": null,
+        "value": 1003.2,
+        "currency": "GBP",
+        "ts": 1291308590,
+        "truth": "536809",
+        "faults": [
+         "no_order_id"
+        ],
+        "em": false,
+        "ph": false,
+        "fbp": true
+       },
+       {
+        "uid": "e000648",
+        "source": "pixel",
+        "event_name": "Purchase",
+        "event_id": "sh_780e691197df",
+        "order_id": null,
+        "value": 1003.2,
+        "currency": "GBP",
+        "ts": 1291308770,
+        "truth": "536809",
+        "faults": [
+         "no_order_id",
+         "reload"
+        ],
+        "em": false,
+        "ph": false,
+        "fbp": true
+       },
+       {
+        "uid": "e001902",
+        "source": "crm",
+        "event_name": "Purchase",
+        "event_id": "crm-100187",
+        "order_id": "INV536809",
+        "value": 1003.2,
+        "currency": "GBP",
+        "ts": 1291813073,
+        "truth": "536809",
+        "faults": [
+         "reformatted_id",
+         "upload_time"
+        ],
+        "em": true,
+        "ph": true,
+        "fbp": false
+       }
+      ],
+      "pair_weight": 6.74,
+      "posterior": 0.9909,
+      "explain": [
+       {
+        "field": "event_id",
+        "level": "missing",
+        "weight": 0.0
+       },
+       {
+        "field": "order_id",
+        "level": "missing",
+        "weight": 0.0
+       },
+       {
+        "field": "amount",
+        "level": "exact",
+        "weight": 5.92
+       },
+       {
+        "field": "time",
+        "level": "offline:2-8d",
+        "weight": 0.59
+       },
+       {
+        "field": "email",
+        "level": "missing",
+        "weight": 0.0
+       },
+       {
+        "field": "phone",
+        "level": "missing",
+        "weight": 0.0
+       },
+       {
+        "field": "fbp",
+        "level": "missing",
+        "weight": 0.0
+       },
+       {
+        "field": "event_name",
+        "level": "same",
+        "weight": 0.22
+       }
+      ],
+      "status": "never compared"
+     },
+     {
+      "events": [
+       {
+        "uid": "e000946",
+        "source": "crm",
+        "event_name": "Purchase",
+        "event_id": "crm-100313",
+        "order_id": "#537215",
+        "value": 358.56,
+        "currency": "GBP",
+        "ts": 1291507200,
+        "truth": "537215",
+        "faults": [
+         "reformatted_id",
+         "date_only"
+        ],
+        "em": true,
+        "ph": true,
+        "fbp": false
+       },
+       {
+        "uid": "e001160",
+        "source": "pixel",
+        "event_name": "Purchase",
+        "event_id": null,
+        "order_id": null,
+        "value": 358.56,
+        "currency": "GBP",
+        "ts": 1291563572,
+        "truth": "537215",
+        "faults": [
+         "no_event_id",
+         "no_order_id"
+        ],
+        "em": false,
+        "ph": false,
+        "fbp": true
+       }
+      ],
+      "pair_weight": 8.32,
+      "posterior": 0.9969,
+      "explain": [
+       {
+        "field": "event_id",
+        "level": "missing",
+        "weight": 0.0
+       },
+       {
+        "field": "order_id",
+        "level": "missing",
+        "weight": 0.0
+       },
+       {
+        "field": "amount",
+        "level": "exact",
+        "weight": 5.92
+       },
+       {
+        "field": "time",
+        "level": "offline:same_date",
+        "weight": 2.17
+       },
+       {
+        "field": "email",
+        "level": "missing",
+        "weight": 0.0
+       },
+       {
+        "field": "phone",
+        "level": "missing",
+        "weight": 0.0
+       },
+       {
+        "field": "fbp",
+        "level": "missing",
+        "weight": 0.0
+       },
+       {
+        "field": "event_name",
+        "level": "same",
+        "weight": 0.22
+       }
+      ],
+      "status": "never compared"
+     },
+     {
+      "events": [
+       {
+        "uid": "e001048",
+        "source": "pixel",
+        "event_name": "Purchase",
+        "event_id": "sh_524dd5e5d81f",
+        "order_id": null,
+        "value": 722.36,
+        "currency": "GBP",
+        "ts": 1291552503,
+        "truth": "537135",
+        "faults": [
+         "no_order_id"
+        ],
+        "em": false,
+        "ph": false,
+        "fbp": true
+       },
+       {
+        "uid": "e001463",
+        "source": "crm",
+        "event_name": "Purchase",
+        "event_id": "crm-100279",
+        "order_id": "#537135",
+        "value": 722.36,
+        "currency": "GBP",
+        "ts": 1291657446,
+        "truth": "537135",
+        "faults": [
+         "reformatted_id",
+         "upload_time"
+        ],
+        "em": false,
+        "ph": true,
+        "fbp": false
+       }
+      ],
+      "pair_weight": 5.8,
+      "posterior": 0.9827,
+      "explain": [
+       {
+        "field": "event_id",
+        "level": "missing",
+        "weight": 0.0
+       },
+       {
+        "field": "order_id",
+        "level": "missing",
+        "weight": 0.0
+       },
+       {
+        "field": "amount",
+        "level": "exact",
+        "weight": 5.92
+       },
+       {
+        "field": "time",
+        "level": "offline:0-2d",
+        "weight": -0.34
+       },
+       {
+        "field": "email",
+        "level": "missing",
+        "weight": 0.0
+       },
+       {
+        "field": "phone",
+        "level": "missing",
+        "weight": 0.0
+       },
+       {
+        "field": "fbp",
+        "level": "missing",
+        "weight": 0.0
+       },
+       {
+        "field": "event_name",
+        "level": "same",
+        "weight": 0.22
+       }
+      ],
+      "status": "never compared"
+     },
+     {
+      "events": [
+       {
+        "uid": "e001053",
+        "source": "pixel",
+        "event_name": "Purchase",
+        "event_id": "sh_2eea3ed00836",
+        "order_id": null,
+        "value": 535.6,
+        "currency": "GBP",
+        "ts": 1291553072,
+        "truth": "537137",
+        "faults": [
+         "no_order_id"
+        ],
+        "em": false,
+        "ph": false,
+        "fbp": true
+       },
+       {
+        "uid": "e002630",
+        "source": "crm",
+        "event_name": "Purchase",
+        "event_id": "crm-100281",
+        "order_id": "0537137",
+        "value": 446.33,
+        "currency": "GBP",
+        "ts": 1292061873,
+        "truth": "537137",
+        "faults": [
+         "reformatted_id",
+         "upload_time",
+         "ex_vat"
+        ],
+        "em": true,
+        "ph": false,
+        "fbp": false
+       }
+      ],
+      "pair_weight": -2.38,
+      "posterior": 0.1642,
+      "explain": [
+       {
+        "field": "event_id",
+        "level": "missing",
+        "weight": 0.0
+       },
+       {
+        "field": "order_id",
+        "level": "missing",
+        "weight": 0.0
+       },
+       {
+        "field": "amount",
+        "level": "different",
+        "weight": -3.19
+       },
+       {
+        "field": "time",
+        "level": "offline:2-8d",
+        "weight": 0.59
+       },
+       {
+        "field": "email",
+        "level": "missing",
+        "weight": 0.0
+       },
+       {
+        "field": "phone",
+        "level": "missing",
+        "weight": 0.0
+       },
+       {
+        "field": "fbp",
+        "level": "missing",
+        "weight": 0.0
+       },
+       {
+        "field": "event_name",
+        "level": "same",
+        "weight": 0.22
+       }
+      ],
+      "status": "never compared"
+     },
+     {
+      "events": [
+       {
+        "uid": "e001203",
+        "source": "crm",
+        "event_name": "Purchase",
+        "event_id": "crm-100355",
+        "order_id": "537376.0",
+        "value": 481.0,
+        "currency": "GBP",
+        "ts": 1291593600,
+        "truth": "537376",
+        "faults": [
+         "reformatted_id",
+         "date_only",
+         "rounded"
+        ],
+        "em": true,
+        "ph": false,
+        "fbp": false
+       },
+       {
+        "uid": "e001350",
+        "source": "pixel",
+        "event_name": "Purchase",
+        "event_id": "sh_7d51205d7c3f",
+        "order_id": null,
+        "value": 480.68,
+        "currency": "GBP",
+        "ts": 1291640447,
+        "truth": "537376",
+        "faults": [
+         "no_order_id"
+        ],
+        "em": false,
+        "ph": false,
+        "fbp": true
+       }
+      ],
+      "pair_weight": 5.63,
+      "posterior": 0.9806,
+      "explain": [
+       {
+        "field": "event_id",
+        "level": "missing",
+        "weight": 0.0
+       },
+       {
+        "field": "order_id",
+        "level": "missing",
+        "weight": 0.0
+       },
+       {
+        "field": "amount",
+        "level": "close",
+        "weight": 3.24
+       },
+       {
+        "field": "time",
+        "level": "offline:same_date",
+        "weight": 2.17
+       },
+       {
+        "field": "email",
+        "level": "missing",
+        "weight": 0.0
+       },
+       {
+        "field": "phone",
+        "level": "missing",
+        "weight": 0.0
+       },
+       {
+        "field": "fbp",
+        "level": "missing",
+        "weight": 0.0
+       },
+       {
+        "field": "event_name",
+        "level": "same",
+        "weight": 0.22
+       }
+      ],
+      "status": "never compared"
+     }
+    ],
+    "n_false_merges": 11,
+    "n_missed_merges": 319
+   }
+  }
+ },
+ "sweep": {
+  "default": [
+   {
+    "coverage": 0.0,
+    "engine": {
+     "count_error": {
+      "mean": 0.00030590459845018683,
+      "sd": 8.243271468427587e-05
+     },
+     "f1": {
+      "mean": 0.9998895429644913,
+      "sd": 5.7398037999769674e-05
+     }
+    },
+    "exact_event_id": {
+     "count_error": {
+      "mean": 1.646278343106709,
+      "sd": 0.004897834773933442
+     },
+     "f1": {
+      "mean": 0.004819563828551895,
+      "sd": 0.0005371902473676458
+     }
+    },
+    "exact_order_id": {
+     "count_error": {
+      "mean": 0.8881809832036799,
+      "sd": 0.00527141375419521
+     },
+     "f1": {
+      "mean": 0.49286504092946953,
+      "sd": 0.001077984861014028
+     }
+    },
+    "customer_amount_24h": {
+     "count_error": {
+      "mean": 0.8181634577605589,
+      "sd": 0.004883568318714064
+     },
+     "f1": {
+      "mean": 0.5784195604453056,
+      "sd": 0.0039462224140249655
+     }
+    },
+    "meta_native": {
+     "mean": 1.646278343106709,
+     "sd": 0.004897834773933442
+    }
+   },
+   {
+    "coverage": 0.1,
+    "engine": {
+     "count_error": {
+      "mean": 0.00030590459845018683,
+      "sd": 8.243271468427587e-05
+     },
+     "f1": {
+      "mean": 0.9998895429644913,
+      "sd": 5.7398037999769674e-05
+     }
+    },
+    "exact_event_id": {
+     "count_error": {
+      "mean": 1.554937521580748,
+      "sd": 0.0035804062777615338
+     },
+     "f1": {
+      "mean": 0.07982263202647823,
+      "sd": 0.000764617219726182
+     }
+    },
+    "exact_order_id": {
+     "count_error": {
+      "mean": 0.8881809832036799,
+      "sd": 0.00527141375419521
+     },
+     "f1": {
+      "mean": 0.49286504092946953,
+      "sd": 0.001077984861014028
+     }
+    },
+    "customer_amount_24h": {
+     "count_error": {
+      "mean": 0.8181634577605589,
+      "sd": 0.004883568318714064
+     },
+     "f1": {
+      "mean": 0.5784195604453056,
+      "sd": 0.0039462224140249655
+     }
+    },
+    "meta_native": {
+     "mean": 1.554937521580748,
+     "sd": 0.0035804062777615338
+    }
+   },
+   {
+    "coverage": 0.2,
+    "engine": {
+     "count_error": {
+      "mean": 0.00030590459845018683,
+      "sd": 8.243271468427587e-05
+     },
+     "f1": {
+      "mean": 0.9998895429644913,
+      "sd": 5.7398037999769674e-05
+     }
+    },
+    "exact_event_id": {
+     "count_error": {
+      "mean": 1.4606814492373978,
+      "sd": 0.0050429918711083575
+     },
+     "f1": {
+      "mean": 0.15144692113492544,
+      "sd": 0.0016163350335473006
+     }
+    },
+    "exact_order_id": {
+     "count_error": {
+      "mean": 0.8881809832036799,
+      "sd": 0.00527141375419521
+     },
+     "f1": {
+      "mean": 0.49286504092946953,
+      "sd": 0.001077984861014028
+     }
+    },
+    "customer_amount_24h": {
+     "count_error": {
+      "mean": 0.8181634577605589,
+      "sd": 0.004883568318714064
+     },
+     "f1": {
+      "mean": 0.5784195604453056,
+      "sd": 0.0039462224140249655
+     }
+    },
+    "meta_native": {
+     "mean": 1.4606814492373978,
+     "sd": 0.0050429918711083575
+    }
+   },
+   {
+    "coverage": 0.3,
+    "engine": {
+     "count_error": {
+      "mean": 0.00030590459845018683,
+      "sd": 8.243271468427587e-05
+     },
+     "f1": {
+      "mean": 0.9998895429644913,
+      "sd": 5.7398037999769674e-05
+     }
+    },
+    "exact_event_id": {
+     "count_error": {
+      "mean": 1.3662275598232059,
+      "sd": 0.004769381330827859
+     },
+     "f1": {
+      "mean": 0.21819826618504082,
+      "sd": 0.0018085489271674833
+     }
+    },
+    "exact_order_id": {
+     "count_error": {
+      "mean": 0.8881809832036799,
+      "sd": 0.00527141375419521
+     },
+     "f1": {
+      "mean": 0.49286504092946953,
+      "sd": 0.001077984861014028
+     }
+    },
+    "customer_amount_24h": {
+     "count_error": {
+      "mean": 0.8181634577605589,
+      "sd": 0.004883568318714064
+     },
+     "f1": {
+      "mean": 0.5784195604453056,
+      "sd": 0.0039462224140249655
+     }
+    },
+    "meta_native": {
+     "mean": 1.3662275598232059,
+     "sd": 0.004769381330827859
+    }
+   },
+   {
+    "coverage": 0.4,
+    "engine": {
+     "count_error": {
+      "mean": 0.00030590459845018683,
+      "sd": 8.243271468427587e-05
+     },
+     "f1": {
+      "mean": 0.9998895429644913,
+      "sd": 5.7398037999769674e-05
+     }
+    },
+    "exact_event_id": {
+     "count_error": {
+      "mean": 1.2731592408776946,
+      "sd": 0.002363926968721873
+     },
+     "f1": {
+      "mean": 0.2794340167930324,
+      "sd": 0.002276329387561997
+     }
+    },
+    "exact_order_id": {
+     "count_error": {
+      "mean": 0.8881809832036799,
+      "sd": 0.00527141375419521
+     },
+     "f1": {
+      "mean": 0.49286504092946953,
+      "sd": 0.001077984861014028
+     }
+    },
+    "customer_amount_24h": {
+     "count_error": {
+      "mean": 0.8181634577605589,
+      "sd": 0.004883568318714064
+     },
+     "f1": {
+      "mean": 0.5784195604453056,
+      "sd": 0.0039462224140249655
+     }
+    },
+    "meta_native": {
+     "mean": 1.2731592408776946,
+     "sd": 0.002363926968721873
+    }
+   },
+   {
+    "coverage": 0.5,
+    "engine": {
+     "count_error": {
+      "mean": 0.00030590459845018683,
+      "sd": 8.243271468427587e-05
+     },
+     "f1": {
+      "mean": 0.9998895429644913,
+      "sd": 5.7398037999769674e-05
+     }
+    },
+    "exact_event_id": {
+     "count_error": {
+      "mean": 1.1800725202496862,
+      "sd": 0.0026398561033520603
+     },
+     "f1": {
+      "mean": 0.3366507175250439,
+      "sd": 0.0008584045336776886
+     }
+    },
+    "exact_order_id": {
+     "count_error": {
+      "mean": 0.8881809832036799,
+      "sd": 0.00527141375419521
+     },
+     "f1": {
+      "mean": 0.49286504092946953,
+      "sd": 0.001077984861014028
+     }
+    },
+    "customer_amount_24h": {
+     "count_error": {
+      "mean": 0.8181634577605589,
+      "sd": 0.004883568318714064
+     },
+     "f1": {
+      "mean": 0.5784195604453056,
+      "sd": 0.0039462224140249655
+     }
+    },
+    "meta_native": {
+     "mean": 1.1800725202496862,
+     "sd": 0.0026398561033520603
+    }
+   },
+   {
+    "coverage": 0.6,
+    "engine": {
+     "count_error": {
+      "mean": 0.00030590459845018683,
+      "sd": 8.243271468427587e-05
+     },
+     "f1": {
+      "mean": 0.9998895429644913,
+      "sd": 5.7398037999769674e-05
+     }
+    },
+    "exact_event_id": {
+     "count_error": {
+      "mean": 1.083621056912212,
+      "sd": 0.002561606114583118
+     },
+     "f1": {
+      "mean": 0.3920192278771251,
+      "sd": 0.0008242359586829157
+     }
+    },
+    "exact_order_id": {
+     "count_error": {
+      "mean": 0.8881809832036799,
+      "sd": 0.00527141375419521
+     },
+     "f1": {
+      "mean": 0.49286504092946953,
+      "sd": 0.001077984861014028
+     }
+    },
+    "customer_amount_24h": {
+     "count_error": {
+      "mean": 0.8181634577605589,
+      "sd": 0.004883568318714064
+     },
+     "f1": {
+      "mean": 0.5784195604453056,
+      "sd": 0.0039462224140249655
+     }
+    },
+    "meta_native": {
+     "mean": 1.083621056912212,
+     "sd": 0.002561606114583118
+    }
+   },
+   {
+    "coverage": 0.7,
+    "engine": {
+     "count_error": {
+      "mean": 0.00030590459845018683,
+      "sd": 8.243271468427587e-05
+     },
+     "f1": {
+      "mean": 0.9998895429644913,
+      "sd": 5.7398037999769674e-05
+     }
+    },
+    "exact_event_id": {
+     "count_error": {
+      "mean": 0.9877093201404837,
+      "sd": 0.003595587351926469
+     },
+     "f1": {
+      "mean": 0.4433665440112131,
+      "sd": 0.0012320763815234278
+     }
+    },
+    "exact_order_id": {
+     "count_error": {
+      "mean": 0.8881809832036799,
+      "sd": 0.00527141375419521
+     },
+     "f1": {
+      "mean": 0.49286504092946953,
+      "sd": 0.001077984861014028
+     }
+    },
+    "customer_amount_24h": {
+     "count_error": {
+      "mean": 0.8181634577605589,
+      "sd": 0.004883568318714064
+     },
+     "f1": {
+      "mean": 0.5784195604453056,
+      "sd": 0.0039462224140249655
+     }
+    },
+    "meta_native": {
+     "mean": 0.9877093201404837,
+     "sd": 0.003595587351926469
+    }
+   },
+   {
+    "coverage": 0.8,
+    "engine": {
+     "count_error": {
+      "mean": 0.00030590459845018683,
+      "sd": 8.243271468427587e-05
+     },
+     "f1": {
+      "mean": 0.999900547656139,
+      "sd": 5.0806316251275894e-05
+     }
+    },
+    "exact_event_id": {
+     "count_error": {
+      "mean": 0.895810512195252,
+      "sd": 0.0035216874487071967
+     },
+     "f1": {
+      "mean": 0.4893531749449485,
+      "sd": 0.0017986630579685278
+     }
+    },
+    "exact_order_id": {
+     "count_error": {
+      "mean": 0.8881809832036799,
+      "sd": 0.00527141375419521
+     },
+     "f1": {
+      "mean": 0.49286504092946953,
+      "sd": 0.001077984861014028
+     }
+    },
+    "customer_amount_24h": {
+     "count_error": {
+      "mean": 0.8181634577605589,
+      "sd": 0.004883568318714064
+     },
+     "f1": {
+      "mean": 0.5784195604453056,
+      "sd": 0.0039462224140249655
+     }
+    },
+    "meta_native": {
+     "mean": 0.895810512195252,
+     "sd": 0.0035216874487071967
+    }
+   },
+   {
+    "coverage": 0.9,
+    "engine": {
+     "count_error": {
+      "mean": 0.00030590459845018683,
+      "sd": 8.243271468427587e-05
+     },
+     "f1": {
+      "mean": 0.9998932098762175,
+      "sd": 5.455408574698224e-05
+     }
+    },
+    "exact_event_id": {
+     "count_error": {
+      "mean": 0.8040556344387371,
+      "sd": 0.003975544507350386
+     },
+     "f1": {
+      "mean": 0.5329234960889441,
+      "sd": 0.001809781441073271
+     }
+    },
+    "exact_order_id": {
+     "count_error": {
+      "mean": 0.8881809832036799,
+      "sd": 0.00527141375419521
+     },
+     "f1": {
+      "mean": 0.49286504092946953,
+      "sd": 0.001077984861014028
+     }
+    },
+    "customer_amount_24h": {
+     "count_error": {
+      "mean": 0.8181634577605589,
+      "sd": 0.004883568318714064
+     },
+     "f1": {
+      "mean": 0.5784195604453056,
+      "sd": 0.0039462224140249655
+     }
+    },
+    "meta_native": {
+     "mean": 0.8040556344387371,
+     "sd": 0.003975544507350386
+    }
+   },
+   {
+    "coverage": 1.0,
+    "engine": {
+     "count_error": {
+      "mean": 0.00030590459845018683,
+      "sd": 8.243271468427587e-05
+     },
+     "f1": {
+      "mean": 0.9998932098762175,
+      "sd": 5.455408574698224e-05
+     }
+    },
+    "exact_event_id": {
+     "count_error": {
+      "mean": 0.7108254022763885,
+      "sd": 0.002030771687196564
+     },
+     "f1": {
+      "mean": 0.5744601766705734,
+      "sd": 0.0014950538599261861
+     }
+    },
+    "exact_order_id": {
+     "count_error": {
+      "mean": 0.8881809832036799,
+      "sd": 0.00527141375419521
+     },
+     "f1": {
+      "mean": 0.49286504092946953,
+      "sd": 0.001077984861014028
+     }
+    },
+    "customer_amount_24h": {
+     "count_error": {
+      "mean": 0.8181634577605589,
+      "sd": 0.004883568318714064
+     },
+     "f1": {
+      "mean": 0.5784195604453056,
+      "sd": 0.0039462224140249655
+     }
+    },
+    "meta_native": {
+     "mean": 0.7108254022763885,
+     "sd": 0.002030771687196564
+    }
+   }
+  ],
+  "stress": [
+   {
+    "coverage": 0.0,
+    "engine": {
+     "count_error": {
+      "mean": 0.025159842673040795,
+      "sd": 0.0013659600652899436
+     },
+     "f1": {
+      "mean": 0.9906728961254775,
+      "sd": 0.0005601027301094697
+     }
+    },
+    "exact_event_id": {
+     "count_error": {
+      "mean": 1.9987942072752485,
+      "sd": 0.005629502659061735
+     },
+     "f1": {
+      "mean": 0.013708392779356612,
+      "sd": 0.00026290557263881534
+     }
+    },
+    "exact_order_id": {
+     "count_error": {
+      "mean": 1.7054981857783156,
+      "sd": 0.0034213147131240905
+     },
+     "f1": {
+      "mean": 0.1857582986851017,
+      "sd": 0.0008747795994751376
+     }
+    },
+    "customer_amount_24h": {
+     "count_error": {
+      "mean": 1.5301178033002154,
+      "sd": 0.008557274932438963
+     },
+     "f1": {
+      "mean": 0.2886242582092278,
+      "sd": 0.0014814371829598868
+     }
+    },
+    "meta_native": {
+     "mean": 1.9987942072752485,
+     "sd": 0.005629502659061735
+    }
+   },
+   {
+    "coverage": 0.1,
+    "engine": {
+     "count_error": {
+      "mean": 0.023954027559825102,
+      "sd": 0.001260122068996195
+     },
+     "f1": {
+      "mean": 0.9913004855984054,
+      "sd": 0.00045913903932710257
+     }
+    },
+    "exact_event_id": {
+     "count_error": {
+      "mean": 1.9031042705847387,
+      "sd": 0.00511149467739576
+     },
+     "f1": {
+      "mean": 0.07288731405030857,
+      "sd": 0.0015724657614019381
+     }
+    },
+    "exact_order_id": {
+     "count_error": {
+      "mean": 1.7054981857783156,
+      "sd": 0.0034213147131240905
+     },
+     "f1": {
+      "mean": 0.1857582986851017,
+      "sd": 0.0008747795994751376
+     }
+    },
+    "customer_amount_24h": {
+     "count_error": {
+      "mean": 1.5301178033002154,
+      "sd": 0.008557274932438963
+     },
+     "f1": {
+      "mean": 0.2886242582092278,
+      "sd": 0.0014814371829598868
+     }
+    },
+    "meta_native": {
+     "mean": 1.9031042705847387,
+     "sd": 0.00511149467739576
+    }
+   },
+   {
+    "coverage": 0.2,
+    "engine": {
+     "count_error": {
+      "mean": 0.022964215578457545,
+      "sd": 0.0013702750537723093
+     },
+     "f1": {
+      "mean": 0.991860467960051,
+      "sd": 0.0005755004658762497
+     }
+    },
+    "exact_event_id": {
+     "count_error": {
+      "mean": 1.8066769856679799,
+      "sd": 0.005118699379236011
+     },
+     "f1": {
+      "mean": 0.12957958502413516,
+      "sd": 0.0008254932262992364
+     }
+    },
+    "exact_order_id": {
+     "count_error": {
+      "mean": 1.7054981857783156,
+      "sd": 0.0034213147131240905
+     },
+     "f1": {
+      "mean": 0.1857582986851017,
+      "sd": 0.0008747795994751376
+     }
+    },
+    "customer_amount_24h": {
+     "count_error": {
+      "mean": 1.5301178033002154,
+      "sd": 0.008557274932438963
+     },
+     "f1": {
+      "mean": 0.2886242582092278,
+      "sd": 0.0014814371829598868
+     }
+    },
+    "meta_native": {
+     "mean": 1.8066769856679799,
+     "sd": 0.005118699379236011
+    }
+   },
+   {
+    "coverage": 0.3,
+    "engine": {
+     "count_error": {
+      "mean": 0.022046364799139906,
+      "sd": 0.0012832029209929577
+     },
+     "f1": {
+      "mean": 0.9924056006040761,
+      "sd": 0.0004077104420996901
+     }
+    },
+    "exact_event_id": {
+     "count_error": {
+      "mean": 1.7111853372835177,
+      "sd": 0.00507364147421217
+     },
+     "f1": {
+      "mean": 0.18232261771672278,
+      "sd": 0.0013645084208031638
+     }
+    },
+    "exact_order_id": {
+     "count_error": {
+      "mean": 1.7054981857783156,
+      "sd": 0.0034213147131240905
+     },
+     "f1": {
+      "mean": 0.1857582986851017,
+      "sd": 0.0008747795994751376
+     }
+    },
+    "customer_amount_24h": {
+     "count_error": {
+      "mean": 1.5301178033002154,
+      "sd": 0.008557274932438963
+     },
+     "f1": {
+      "mean": 0.2886242582092278,
+      "sd": 0.0014814371829598868
+     }
+    },
+    "meta_native": {
+     "mean": 1.7111853372835177,
+     "sd": 0.00507364147421217
+    }
+   },
+   {
+    "coverage": 0.4,
+    "engine": {
+     "count_error": {
+      "mean": 0.02120049174338594,
+      "sd": 0.0010586009716134737
+     },
+     "f1": {
+      "mean": 0.9928268547009345,
+      "sd": 0.00033559154748594617
+     }
+    },
+    "exact_event_id": {
+     "count_error": {
+      "mean": 1.615711504787555,
+      "sd": 0.005153935361498627
+     },
+     "f1": {
+      "mean": 0.23210179547759233,
+      "sd": 0.0009674633449081482
+     }
+    },
+    "exact_order_id": {
+     "count_error": {
+      "mean": 1.7054981857783156,
+      "sd": 0.0034213147131240905
+     },
+     "f1": {
+      "mean": 0.1857582986851017,
+      "sd": 0.0008747795994751376
+     }
+    },
+    "customer_amount_24h": {
+     "count_error": {
+      "mean": 1.5301178033002154,
+      "sd": 0.008557274932438963
+     },
+     "f1": {
+      "mean": 0.2886242582092278,
+      "sd": 0.0014814371829598868
+     }
+    },
+    "meta_native": {
+     "mean": 1.615711504787555,
+     "sd": 0.005153935361498627
+    }
+   },
+   {
+    "coverage": 0.5,
+    "engine": {
+     "count_error": {
+      "mean": 0.01913065050923074,
+      "sd": 0.0013685543191448045
+     },
+     "f1": {
+      "mean": 0.9939701374869161,
+      "sd": 0.0009346334491449774
+     }
+    },
+    "exact_event_id": {
+     "count_error": {
+      "mean": 1.5174482034641332,
+      "sd": 0.0030661102759599367
+     },
+     "f1": {
+      "mean": 0.2804656878695178,
+      "sd": 0.001233184663125798
+     }
+    },
+    "exact_order_id": {
+     "count_error": {
+      "mean": 1.7054981857783156,
+      "sd": 0.0034213147131240905
+     },
+     "f1": {
+      "mean": 0.1857582986851017,
+      "sd": 0.0008747795994751376
+     }
+    },
+    "customer_amount_24h": {
+     "count_error": {
+      "mean": 1.5301178033002154,
+      "sd": 0.008557274932438963
+     },
+     "f1": {
+      "mean": 0.2886242582092278,
+      "sd": 0.0014814371829598868
+     }
+    },
+    "meta_native": {
+     "mean": 1.5174482034641332,
+     "sd": 0.0030661102759599367
+    }
+   },
+   {
+    "coverage": 0.6,
+    "engine": {
+     "count_error": {
+      "mean": 0.017619062952150592,
+      "sd": 0.001866571426800158
+     },
+     "f1": {
+      "mean": 0.9947985263313116,
+      "sd": 0.0007031461632234519
+     }
+    },
+    "exact_event_id": {
+     "count_error": {
+      "mean": 1.421362444207093,
+      "sd": 0.00220847329253873
+     },
+     "f1": {
+      "mean": 0.3253485580580904,
+      "sd": 0.000996700899580038
+     }
+    },
+    "exact_order_id": {
+     "count_error": {
+      "mean": 1.7054981857783156,
+      "sd": 0.0034213147131240905
+     },
+     "f1": {
+      "mean": 0.1857582986851017,
+      "sd": 0.0008747795994751376
+     }
+    },
+    "customer_amount_24h": {
+     "count_error": {
+      "mean": 1.5301178033002154,
+      "sd": 0.008557274932438963
+     },
+     "f1": {
+      "mean": 0.2886242582092278,
+      "sd": 0.0014814371829598868
+     }
+    },
+    "meta_native": {
+     "mean": 1.421362444207093,
+     "sd": 0.00220847329253873
+    }
+   },
+   {
+    "coverage": 0.7,
+    "engine": {
+     "count_error": {
+      "mean": 0.016467275599749216,
+      "sd": 0.0008334368172331679
+     },
+     "f1": {
+      "mean": 0.9953146337013868,
+      "sd": 0.00014583719308122574
+     }
+    },
+    "exact_event_id": {
+     "count_error": {
+      "mean": 1.3239090373019196,
+      "sd": 0.002765573675533475
+     },
+     "f1": {
+      "mean": 0.3684065487917889,
+      "sd": 0.0005954473704976005
+     }
+    },
+    "exact_order_id": {
+     "count_error": {
+      "mean": 1.7054981857783156,
+      "sd": 0.0034213147131240905
+     },
+     "f1": {
+      "mean": 0.1857582986851017,
+      "sd": 0.0008747795994751376
+     }
+    },
+    "customer_amount_24h": {
+     "count_error": {
+      "mean": 1.5301178033002154,
+      "sd": 0.008557274932438963
+     },
+     "f1": {
+      "mean": 0.2886242582092278,
+      "sd": 0.0014814371829598868
+     }
+    },
+    "meta_native": {
+     "mean": 1.3239090373019196,
+     "sd": 0.002765573675533475
+    }
+   },
+   {
+    "coverage": 0.8,
+    "engine": {
+     "count_error": {
+      "mean": 0.016359301729111136,
+      "sd": 0.0009232575370351802
+     },
+     "f1": {
+      "mean": 0.9954488069755453,
+      "sd": 0.00011495018226807207
+     }
+    },
+    "exact_event_id": {
+     "count_error": {
+      "mean": 1.2262214586772704,
+      "sd": 0.005460331599133026
+     },
+     "f1": {
+      "mean": 0.4095919823369969,
+      "sd": 0.001643130144833746
+     }
+    },
+    "exact_order_id": {
+     "count_error": {
+      "mean": 1.7054981857783156,
+      "sd": 0.0034213147131240905
+     },
+     "f1": {
+      "mean": 0.1857582986851017,
+      "sd": 0.0008747795994751376
+     }
+    },
+    "customer_amount_24h": {
+     "count_error": {
+      "mean": 1.5301178033002154,
+      "sd": 0.008557274932438963
+     },
+     "f1": {
+      "mean": 0.2886242582092278,
+      "sd": 0.0014814371829598868
+     }
+    },
+    "meta_native": {
+     "mean": 1.2262214586772704,
+     "sd": 0.005460331599133026
+    }
+   },
+   {
+    "coverage": 0.9,
+    "engine": {
+     "count_error": {
+      "mean": 0.016287309431814657,
+      "sd": 0.0008800191564740794
+     },
+     "f1": {
+      "mean": 0.9955000791583547,
+      "sd": 0.0001066009115531084
+     }
+    },
+    "exact_event_id": {
+     "count_error": {
+      "mean": 1.1311798462082991,
+      "sd": 0.005638212462845805
+     },
+     "f1": {
+      "mean": 0.44759075438847384,
+      "sd": 0.0019184739128538788
+     }
+    },
+    "exact_order_id": {
+     "count_error": {
+      "mean": 1.7054981857783156,
+      "sd": 0.0034213147131240905
+     },
+     "f1": {
+      "mean": 0.1857582986851017,
+      "sd": 0.0008747795994751376
+     }
+    },
+    "customer_amount_24h": {
+     "count_error": {
+      "mean": 1.5301178033002154,
+      "sd": 0.008557274932438963
+     },
+     "f1": {
+      "mean": 0.2886242582092278,
+      "sd": 0.0014814371829598868
+     }
+    },
+    "meta_native": {
+     "mean": 1.1311798462082991,
+     "sd": 0.005638212462845805
+    }
+   },
+   {
+    "coverage": 1.0,
+    "engine": {
+     "count_error": {
+      "mean": 0.016251320084661413,
+      "sd": 0.0009232430110553915
+     },
+     "f1": {
+      "mean": 0.9955432385298465,
+      "sd": 0.00015487445734848742
+     }
+    },
+    "exact_event_id": {
+     "count_error": {
+      "mean": 1.0349860470055825,
+      "sd": 0.00509099257744169
+     },
+     "f1": {
+      "mean": 0.48447607364139184,
+      "sd": 0.001782170323327234
+     }
+    },
+    "exact_order_id": {
+     "count_error": {
+      "mean": 1.7054981857783156,
+      "sd": 0.0034213147131240905
+     },
+     "f1": {
+      "mean": 0.1857582986851017,
+      "sd": 0.0008747795994751376
+     }
+    },
+    "customer_amount_24h": {
+     "count_error": {
+      "mean": 1.5301178033002154,
+      "sd": 0.008557274932438963
+     },
+     "f1": {
+      "mean": 0.2886242582092278,
+      "sd": 0.0014814371829598868
+     }
+    },
+    "meta_native": {
+     "mean": 1.0349860470055825,
+     "sd": 0.00509099257744169
+    }
+   }
+  ]
+ }
+}

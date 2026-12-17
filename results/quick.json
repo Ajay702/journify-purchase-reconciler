@@ -1,0 +1,122 @@
+{
+ "seed": 1,
+ "events": 52688,
+ "methods": {
+  "engine": {
+   "precision": 1.0,
+   "recall": 0.999711796395238,
+   "f1": 0.9998558774292968,
+   "pred_purchases": 18528,
+   "true_purchases": 18522,
+   "count_error": 0.00032393909944930353,
+   "bcubed": {
+    "precision": 1.0,
+    "recall": 0.9998544893207814,
+    "f1": 0.9999272393666662
+   },
+   "hard_negative": {
+    "precision": 1.0,
+    "recall": 0.9998690928131955,
+    "f1": 0.9999345421221444,
+    "orders": 3167,
+    "clusters_mixing_orders": 0
+   }
+  },
+  "exact_event_id": {
+   "precision": 1.0,
+   "recall": 0.2644378921231738,
+   "f1": 0.41826948365039013,
+   "pred_purchases": 37627,
+   "true_purchases": 18522,
+   "count_error": 1.0314760824964906,
+   "bcubed": {
+    "precision": 1.0,
+    "recall": 0.5890632908187261,
+    "f1": 0.7413968898812402
+   },
+   "hard_negative": {
+    "precision": 1.0,
+    "recall": 0.2660034035868569,
+    "f1": 0.42022541619274123,
+    "orders": 3167,
+    "clusters_mixing_orders": 0
+   }
+  },
+  "exact_order_id": {
+   "precision": 1.0,
+   "recall": 0.3278870241869333,
+   "f1": 0.49384777200861474,
+   "pred_purchases": 34873,
+   "true_purchases": 18522,
+   "count_error": 0.8827880358492604,
+   "bcubed": {
+    "precision": 1.0,
+    "recall": 0.6288535023786106,
+    "f1": 0.7721424934290253
+   },
+   "hard_negative": {
+    "precision": 1.0,
+    "recall": 0.3300170179342846,
+    "f1": 0.49625984251968513,
+    "orders": 3167,
+    "clusters_mixing_orders": 0
+   }
+  },
+  "customer_amount_24h": {
+   "precision": 0.9643396324639492,
+   "recall": 0.4106679672778061,
+   "f1": 0.5760308476895329,
+   "pred_purchases": 33671,
+   "true_purchases": 18522,
+   "count_error": 0.8178922362595832,
+   "bcubed": {
+    "precision": 0.9972053363556183,
+    "recall": 0.6693086344770894,
+    "f1": 0.8009991559038013
+   },
+   "hard_negative": {
+    "precision": 0.8327554014403841,
+    "recall": 0.4086922372038225,
+    "f1": 0.5482964524060414,
+    "orders": 3167,
+    "clusters_mixing_orders": 45
+   }
+  }
+ },
+ "engine_stats": {
+  "events": 52688,
+  "pairs_identity_blocks": 110823,
+  "candidate_pairs": 99214,
+  "same_source_pairs": 11255,
+  "all_pairs": 1387986328,
+  "seconds_blocking": 0.68,
+  "seconds_em": 0.09,
+  "seconds_total": 1.51,
+  "em_iterations": 21
+ },
+ "threshold": {
+  "threshold": 0.8829132802855469,
+  "exp_precision": 0.9977544728201162,
+  "exp_recall": 0.9977612269909589,
+  "exp_fbeta": 0.9977558236469692
+ },
+ "review_queue": 58,
+ "review_true_share": 0.06896551724137931,
+ "destinations": {
+  "engine": {
+   "meta": 18528,
+   "tiktok": 18506,
+   "google": 18524
+  },
+  "native": {
+   "meta": 37627,
+   "tiktok": 24474,
+   "google": 32890
+  },
+  "truth": {
+   "meta": 18522,
+   "tiktok": 18506,
+   "google": 18519
+  }
+ }
+}

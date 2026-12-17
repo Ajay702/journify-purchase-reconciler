@@ -1,0 +1,44 @@
+# Harsher than default.yaml: sparse identifiers on the pixel, more cookie churn, more BNPL,
+# CRM rows with fewer identifiers, and one fault the engine was never told about (CRM values
+# net of VAT). Same structure as default.yaml.
+
+pixel:
+  fire_rate: 0.90
+  event_id_coverage: 0.65
+  order_id_rate: 0.30       # most pixel fires carry no order id
+  email_rate: 0.30
+  phone_rate: 0.10
+  reload_rate: 0.10
+  reload_gap_s: [3, 240]
+  fbp_churn: 0.50
+  display_rounding: 0.30
+  jitter_s: [-30, 120]
+
+server:
+  fire_rate: 0.97
+  email_rate: 0.90
+  phone_rate: 0.40
+  fbp_rate: 0.20
+  latency_s: [2, 600]
+
+bnpl:
+  share: 0.25
+  min_total: 50
+  four_instalments: 0.60
+  delay_s: [60, 3600]
+  ref_rate: 0.50
+  retry_rate: 0.10
+  email_rate: 0.90
+  phone_rate: 0.70
+
+crm:
+  upload_rate: 0.80
+  delay_days: [1, 6]
+  date_only: 0.50
+  whole_pound: 0.40
+  ex_vat: 0.15
+  email_rate: 0.70
+  phone_rate: 0.40
+
+refunds:
+  server_rate: 1.0

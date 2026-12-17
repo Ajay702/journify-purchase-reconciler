@@ -1,0 +1,45 @@
+# Fault profile for the synthetic multi-source purchase stream.
+# Every real UCI invoice becomes one true purchase; each source below may or may not report it,
+# and each report carries the faults listed. Rates are per order unless noted. Seeded, so a
+# given (profile, seed) always produces the same stream.
+
+pixel:                      # browser pixel on the thank-you page (routed through the pipeline)
+  fire_rate: 0.90           # ad blockers and consent refusals lose about one fire in ten
+  event_id_coverage: 0.65   # share of pixel fires that carry the shared event_id; swept 0-1 in the eval
+  order_id_rate: 0.80       # pixel custom data includes the order id
+  email_rate: 0.60          # advanced matching captured a hashed email
+  phone_rate: 0.30
+  reload_rate: 0.05         # thank-you page reloaded: the pixel fires again
+  reload_gap_s: [3, 240]
+  fbp_churn: 0.25           # new browser or cleared cookies: a fresh _fbp value
+  display_rounding: 0.10    # value shown rounded to a whole unit of the display currency
+  jitter_s: [-5, 25]        # fire time relative to the order time
+
+server:                     # store webhook (Shopify/Salla style), its own event_id format
+  fire_rate: 0.99
+  email_rate: 0.98
+  phone_rate: 0.60
+  fbp_rate: 0.50            # _fbp forwarded from the checkout session
+  latency_s: [2, 90]
+
+bnpl:                       # buy-now-pay-later capture callback (Tabby/Tamara style)
+  share: 0.12               # share of eligible orders paid with BNPL
+  min_total: 50
+  four_instalments: 0.75    # the rest are split in 3
+  delay_s: [60, 1800]
+  ref_rate: 0.90            # merchant reference ("INV536365") present
+  retry_rate: 0.05          # webhook retried with the same payload
+  email_rate: 0.95
+  phone_rate: 0.90
+
+crm:                        # offline / CRM upload, days later, reformatted order ids
+  upload_rate: 0.60
+  delay_days: [1, 6]
+  date_only: 0.50           # event_time is the order date at 00:00, not the order time
+  whole_pound: 0.30         # value rounded to whole pounds
+  ex_vat: 0.0               # value net of 20% VAT (a fault the engine does NOT model)
+  email_rate: 0.95
+  phone_rate: 0.70
+
+refunds:                    # cancellations ("C" invoices) arrive as Refund events from the server
+  server_rate: 1.0
